@@ -1,5 +1,7 @@
 """Time-conditioned pixel-space residual U-Net."""
 
+from math import gcd
+
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -9,13 +11,13 @@ class ResidualBlock(nn.Module):
     def __init__(self, in_channels, out_channels, time_channels):
         super().__init__()
         self.input = nn.Sequential(
-            nn.GroupNorm(8, in_channels),
+            nn.GroupNorm(gcd(8, in_channels), in_channels),
             nn.SiLU(),
             nn.Conv2d(in_channels, out_channels, 3, padding=1),
         )
         self.time = nn.Linear(time_channels, out_channels)
         self.output = nn.Sequential(
-            nn.GroupNorm(8, out_channels),
+            nn.GroupNorm(gcd(8, out_channels), out_channels),
             nn.SiLU(),
             nn.Conv2d(out_channels, out_channels, 3, padding=1),
         )
