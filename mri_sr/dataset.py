@@ -43,3 +43,28 @@ class ParticipantPatches(Dataset):
                 k = np.float32(row["k"])
                 return lq[None].copy(), (hq / k)[None], k, subject
         raise ValueError(f"Unable to find a foreground patch for participant {subject}")
+
+
+def routing_patches(root, split, per_subject, seed):
+    root = Path(root)
+    rows = json.loads((root / "participants.json").read_text(encoding="utf-8"))
+    ids = json.loads((root / "splits.json").read_text(encoding="utf-8"))[split]
+    index = {row["subject"]: row for row in rows}
+    for subject in ids:
+        row = index[subject]
+        volume = np.load(root / row["path"], mmap_mode="r")
+        rng = np.random.default_rng([seed, subject])
+        positions = rng.permutation(volume.shape[1] * len(POSITIONS))
+        count = 0
+        for coordinate in positions:
+            index_slice, index_patch = divmod(int(coordinate), len(POSITIONS))
+            y, x = POSITIONS[index_patch]
+            hq, lq = volume[:, index_slice, y:y + PATCH_SIZE, x:x + PATCH_SIZE]
+            if foreground(lq):
+                k = np.float32(row["k"])
+                yield lq[None].copy(), (hq / k)[None], k, (subject, index_slice, index_patch)
+                count += 1
+                if count == per_subject:
+                    break
+        if count < per_subject:
+            raise ValueError(f"Only {count} foreground patches available for {subject}")
