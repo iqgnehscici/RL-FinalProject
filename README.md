@@ -10,7 +10,7 @@
 conda create -n ixi-mri-sr --override-channels -c conda-forge python=3.11 pip
 conda activate ixi-mri-sr
 python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu118
-python -m pip install -r requirements.txt
+python -m pip install --only-binary=:all: -r requirements.txt
 bash cluster/submit_gpu.sh -m mri_sr.benchmark --output ../logs/benchmark.json
 ```
 
