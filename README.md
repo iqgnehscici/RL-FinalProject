@@ -25,3 +25,11 @@ sbatch --output=../logs/%x-%j.out cluster/preprocess.slurm
 ```
 
 每位受试者保存为一个可按需读取的 `float32` 数组，轴顺序为通道、切片、高、宽，通道为原始 HQ 和 LQ。训练时从元数据取该受试者的 `k`，目标用 `HQ / k`；评分时将预测乘回 `k`。数据目录还保存随机种子和受试者分组、源文件 SHA-256、质量检查结果及 20 对训练或验证图像的检查图。
+
+预处理验收后，以下命令筛选 D 的噪声日程，再将选中的 D 续训至 12,000 步。
+
+```bash
+sbatch --output=../logs/%x-%j.out cluster/train_d.slurm
+```
+
+D 的三组候选先各训练 4,000 步，按同批验证块上的受试者平均 MSE 选型，保存结果到 `../checkpoints/schedule.json`。
