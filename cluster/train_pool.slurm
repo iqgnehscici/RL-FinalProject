@@ -16,7 +16,9 @@ if (( $# == 0 )); then
     set -- A B C regression
 fi
 for variant in "$@"; do
-    case "$variant" in A|B|C|regression) ;; *) printf 'Unsupported variant: %s\n' "$variant" >&2; exit 2 ;; esac
+    case "$variant" in A|B|C|regression|C_diverse|direct_A|direct_B|direct_C|direct_D) ;;
+        *) printf 'Unsupported variant: %s\n' "$variant" >&2; exit 2 ;;
+    esac
     bash cluster/gpu.slurm -m mri_sr.train --data "$run_root/data" \
         --output "$run_root/checkpoints/$variant" --variant "$variant" \
         --schedule "$schedule" --steps "${IXI_D_STEPS:-12000}"

@@ -13,9 +13,11 @@ from mri_sr.routes import enumerate_routes, route_noise
 from mri_sr.train import restore_model
 
 
-def load_pool(root, device):
+def load_pool(root, device, diverse=False):
     name = json.loads((root / "schedule.json").read_text(encoding="utf-8"))["selected"]
     paths = [root / variant / "best.pt" for variant in "ABC"] + [root / f"D-{name}" / "best.pt"]
+    if diverse:
+        paths[2] = root / "C_diverse" / "best.pt"
     pairs = [restore_model(path, device) for path in paths]
     if any(schedule != pairs[0][1] for _, schedule, _ in pairs):
         raise ValueError("All models must use the selected schedule.")
@@ -52,7 +54,7 @@ def conditional_errors(models, schedule, lq, target, scale, noises):
 
 def run(args):
     device = torch.device(args.device)
-    models, schedule = load_pool(args.checkpoints, device)
+    models, schedule = load_pool(args.checkpoints, device, args.diverse)
     examples = routing_patches(args.data, args.split, args.per_subject, args.seed)
     groups = []
     dot_products = np.zeros((4, 4, 4))
@@ -96,6 +98,7 @@ def main():
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--correlations-only", action="store_true")
+    parser.add_argument("--diverse", action="store_true")
     run(parser.parse_args())
 
 

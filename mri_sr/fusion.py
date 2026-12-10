@@ -157,7 +157,7 @@ def cost_of(order, price):
 
 def run(args):
     device = torch.device(args.device)
-    models, schedule = load_pool(args.checkpoints, device)
+    models, schedule = load_pool(args.checkpoints, device, args.diverse)
     train = list(routing_patches(args.data, "rl_train", 64, 2026))
     valid = list(routing_patches(args.data, "rl_validation", 64, 2026))
     subjects = np.array([item[3][0] for item in valid])
@@ -218,6 +218,7 @@ def main():
     parser.add_argument("--budgets", type=float, nargs="+", default=BUDGETS)
     parser.add_argument("--batches", type=int, default=400)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--diverse", action="store_true")
     parser.add_argument("--seed", type=int, default=2026)
     args = parser.parse_args()
     if len(args.fixed) != 4 or any(model not in "ABCD" for model in args.fixed):

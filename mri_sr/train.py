@@ -26,6 +26,7 @@ MODELS = {
 }
 MODELS.update({f"direct_{name}": settings for name, settings in list(MODELS.items())
                if name != "regression"})
+MODELS["C_diverse"] = MODELS["C"]
 STEP_PROBABILITIES = {
     "A": (0.1, 0.1, 0.4, 0.4),
     "B": (0.4, 0.4, 0.1, 0.1),
@@ -55,8 +56,8 @@ def direct_variant(name):
 
 def training_loss(prediction, target, variant):
     loss = F.mse_loss(prediction, target)
-    if variant in ("C", "direct_B", "direct_C"):
-        weight = 0.5 if variant != "direct_B" else 1.0
+    if variant in ("C", "C_diverse", "direct_B", "direct_C"):
+        weight = {"C": 0.5, "C_diverse": 1.5, "direct_B": 1.0, "direct_C": 0.5}[variant]
         axes = (-1, -2) if variant != "direct_B" else (-1,)
         for axis in axes:
             loss = loss + weight * F.mse_loss(
@@ -130,7 +131,7 @@ def train(args):
         best, step = state["best"], state["step"]
         stale = state.get("stale", 0)
         print(f"Resuming at step {step}", flush=True)
-    if step >= args.steps:
+    if step >= args.steps or (args.patience and stale >= args.patience):
         return
 
     training = ParticipantPatches(
