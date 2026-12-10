@@ -15,3 +15,13 @@ bash cluster/submit_gpu.sh -m mri_sr.benchmark --output ../logs/benchmark.json
 ```
 
 GPU 脚本默认选择 `bme_gpupub` 的 32 GB PCIe V100。可通过 `IXI_GPU_PARTITION` 和 `IXI_GPU_GRES` 改用两种许可的 V100 在 `bme_gpu` 或 `bme_gpupub` 提交。训练作业通过 Slurm 执行。
+
+## 数据预处理
+
+在被 Git 忽略的 `.ixi.local` 中设置 `IXI_SOURCE_ROOT`，指向包含 `train/`、`valid/` 和 `test/` 的原始数据目录。然后提交 CPU 作业。
+
+```bash
+sbatch --output=../logs/%x-%j.out cluster/preprocess.slurm
+```
+
+每位受试者保存为一个可按需读取的 `float32` 数组，轴顺序为通道、切片、高、宽，通道为原始 HQ 和 LQ。训练时从元数据取该受试者的 `k`，目标用 `HQ / k`；评分时将预测乘回 `k`。数据目录还保存随机种子和受试者分组、源文件 SHA-256、质量检查结果及 20 对训练或验证图像的检查图。
