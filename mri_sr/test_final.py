@@ -20,7 +20,7 @@ from mri_sr.fusion import deployed_policy
 from mri_sr.inference import FUSION_ACTIONS, SINGLES, dqn_policy, fixed_policy, patch_batch
 from mri_sr.inference import reconstruct, run_pool
 from mri_sr.model_cost import measure
-from mri_sr.patches import extract_patches
+from mri_sr.patches import PATCH_SIZE, STARTS, extract_patches
 from mri_sr.policies import q_network
 from mri_sr.train import restore_model
 
@@ -167,17 +167,32 @@ def mean_records(records):
     return {key: float(np.mean([item[key] for item in records])) for key in records[0]}
 
 
+def seam_energy(error):
+    boundaries = sorted((set(STARTS[1:]) | {i + PATCH_SIZE for i in STARTS[:-1]}))
+    inner = np.array(boundaries) - 1
+    edge, adjacent = [], []
+    for axis in (1, 2):
+        gradient = np.square(np.diff(error, axis=axis))
+        edge.append(gradient.take(inner, axis=axis).mean(axis=(1, 2)))
+        adjacent.append((gradient.take(inner - 1, axis=axis).mean(axis=(1, 2))
+                         + gradient.take(inner + 1, axis=axis).mean(axis=(1, 2))) / 2)
+    return np.mean(edge, axis=0), np.mean(adjacent, axis=0)
+
+
 def measure_subject(row, volume, predictors, args, protocol):
     subject, scale = row["subject"], row["k"]
     stats = {name: [] for name in predictors}
-    shared = []
+    shared, cases = [], []
+    dot = np.zeros((4, 4), dtype=np.float64)
     price = protocol["price"]
+    adaptive = "adaptive_fusion" if protocol["mode"] == "main" else "adaptive"
+    capture = {"lq", adaptive, "large"}
     for start in range(0, volume.shape[1], args.batch_size):
         indices = np.arange(start, min(start + args.batch_size, volume.shape[1]))
         hq, lq = np.array(volume[:, indices])
         reference = extract_patches(hq)
         active = None
-        patch_errors = {}
+        patch_errors, error_vectors, rendered = {}, {}, {}
         for name, predict in predictors.items():
             if args.device == "cuda":
                 torch.cuda.synchronize()
@@ -187,25 +202,49 @@ def measure_subject(row, volume, predictors, args, protocol):
                 torch.cuda.synchronize()
             seconds = perf_counter() - before
             description = protocol["methods"][name]
-            for true, estimate, raw, (calls, messages, work) in zip(hq, image, lq, cost):
+            estimates = image * scale
+            edge, adjacent = seam_energy(estimates - hq)
+            if name in capture:
+                rendered[name] = estimates
+            for i, (true, estimate, raw, (calls, messages, work)) in enumerate(zip(hq, estimates, lq, cost)):
                 normalized_calls = work / protocol["small_mac"] if description["type"] == "single" else calls
                 stats[name].append({
-                    **evaluate_image(true, estimate * scale, raw),
+                    **evaluate_image(true, estimate, raw),
                     "calls": float(calls), "messages": float(messages),
                     "cost": float(normalized_calls + price * messages), "macs": float(work),
                     "batch_ms_per_image": float(1000 * seconds / len(hq)),
+                    "stitch_boundary_gradient_mse": float(edge[i]),
+                    "adjacent_gradient_mse": float(adjacent[i]),
                 })
             if name in ("A", "B", "C", "D") and packed is not None:
                 patches, active = packed
-                patch_errors[name] = np.square(patches[active] * scale - reference[active]).mean(axis=(1, 2))
+                error = patches[active] * scale - reference[active]
+                patch_errors[name] = np.square(error).mean(axis=(1, 2))
+                error_vectors[name] = error.reshape(-1)
             if name == "large":
                 patch_errors[name] = np.square(extract_patches(image) * scale - reference).mean(axis=(2, 3))
         if active is not None and all(key in patch_errors for key in ("A", "B", "C", "D", "large")):
             small = [patch_errors[key] for key in ("A", "B", "C", "D")]
             shared.append(np.column_stack((*small, patch_errors["large"][active])))
+            vector = np.stack([error_vectors[name] for name in "ABCD"]).astype(np.float64)
+            dot += vector @ vector.T
+        if capture.issubset(rendered):
+            panels = np.stack((rendered["lq"], rendered[adaptive], rendered["large"], hq), axis=1)
+            gain = np.square(panels[:, 0] - hq).mean(axis=(1, 2)) - np.square(panels[:, 1] - hq).mean(axis=(1, 2))
+            cases.extend(zip(gain.tolist(), indices.tolist(), panels))
+    if cases:
+        cases.sort(key=lambda case: case[0])
+        selected = [cases[0], cases[len(cases) // 2], cases[-1]]
+        sample = args.output / f"samples-{subject:03d}.npz"
+        temporary = sample.with_suffix(".tmp")
+        with temporary.open("wb") as stream:
+            np.savez_compressed(stream, gains=[row[0] for row in selected],
+                                indices=[row[1] for row in selected],
+                                panels=np.stack([row[2] for row in selected]))
+        temporary.replace(sample)
     common = np.concatenate(shared).tolist() if shared else []
     return {"subject": subject, "metrics": {name: mean_records(rows) for name, rows in stats.items()},
-            "foreground_patch_errors": common}
+            "foreground_patch_errors": common, "direction_dot": dot.tolist()}
 
 
 def latency(predictors, root, device):
@@ -243,11 +282,15 @@ def summarize(records, protocol, output, latencies):
         error = np.concatenate([np.array(chunk) for chunk in collected])
         top = error >= np.quantile(error, 0.90, axis=0)
         joint = top[:, :4].all(axis=1)
+        dot = np.sum([row["direction_dot"] for row in records], axis=0)
+        sizes = np.sqrt(dot.diagonal())
+        direction = dot / np.maximum(sizes[:, None] * sizes[None, :], 1e-20)
         joint_failures = {
             "foreground_patches": len(error),
             "all_small_top_decile": float(joint.mean()),
             "large_top_decile_given_joint": float(top[joint, 4].mean()) if joint.any() else None,
             "difficulty_r": np.corrcoef(error[:, :4].T).tolist(),
+            "direction_rho": direction.tolist(),
         }
     atomic_json(output / "summary.json", {
         "participants": len(records), "metrics": metrics, "primary_comparisons": comparisons,
@@ -257,6 +300,30 @@ def summarize(records, protocol, output, latencies):
         writer = csv.DictWriter(stream, fieldnames=("method", *next(iter(metrics.values()))))
         writer.writeheader()
         writer.writerows({"method": method, **row} for method, row in metrics.items())
+
+
+def render_cases(output):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+
+    examples = []
+    for path in output.glob("samples-*.npz"):
+        with np.load(path) as result:
+            examples.extend(zip(result["gains"], result["panels"]))
+    if not examples:
+        return
+    examples.sort(key=lambda row: row[0])
+    indices = (0, len(examples) // 2, len(examples) - 1)
+    fig, axes = plt.subplots(3, 4, figsize=(9, 7), layout="constrained")
+    for row, label, selection in zip(axes, ("Lowest gain", "Typical gain", "Highest gain"), indices):
+        for ax, image, method in zip(row, examples[selection][1], ("LQ", "Adaptive", "Large", "HQ")):
+            ax.imshow(image.T, vmin=0, vmax=1, cmap="gray", origin="lower")
+            ax.set_title(f"{label} · {method}", fontsize=9)
+            ax.set_axis_off()
+    fig.savefig(output / "reconstruction_examples.png", dpi=165)
+    plt.close(fig)
 
 
 def main():
@@ -284,6 +351,7 @@ def main():
         print(f"Final test saved {len(records)}/43 participants.", flush=True)
     timings = latency(predictors, args.data, device)
     summarize(records, protocol, args.output, timings)
+    render_cases(args.output)
 
 
 if __name__ == "__main__":

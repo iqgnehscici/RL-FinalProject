@@ -92,7 +92,7 @@ def deploy(models, lq, model, price, fixed_mask=0, available=(True,) * 4):
     for _ in range(4):
         if model is None:
             choices = legal[mask] & enabled
-            fixed = torch.as_tensor((*MEMBERSHIP[fixed_mask], True), device=lq.device)
+            fixed = torch.as_tensor((*MEMBERSHIP[fixed_mask].tolist(), True), device=lq.device)
             actions = (choices & fixed).to(torch.int32).argmax(dim=1)
         else:
             features = set_features(lq, prediction, membership[mask], price)
