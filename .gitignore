@@ -13,3 +13,4 @@ logs/
 *.pth
 report/build/
 slides/build/
+slides/build-*/

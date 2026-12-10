@@ -33,3 +33,39 @@ sbatch --output=../logs/%x-%j.out cluster/train_d.slurm
 ```
 
 D 的三组候选先各训练 4,000 步，按同批验证块上的受试者平均 MSE 选型，保存结果到 `../checkpoints/schedule.json`。
+
+## 模型比较与路线选择
+
+下列后续作业依次依赖前一阶段的结果。使用 `--output=../logs/%x-%j.out` 为每次提交设置独立日志。
+
+| 条件 | 入口 | 输出 |
+| --- | --- | --- |
+| D 超过 LQ 基线 | `sbatch cluster/train_pool.slurm` | A/B/C、一步回归基线权重 |
+| 四个小网就绪 | `sbatch cluster/cache_routes.slurm` | 训练与验证路线缓存、错误相关性、验证检查点 |
+| 检查点要求重试 | `sbatch cluster/train_pool.slurm C_diverse`，之后 `sbatch cluster/cache_routes.slurm diverse` | 保留首轮缓存，另存重试结果 |
+| 四步方案通过 | `sbatch cluster/train_large.slurm large` 和 `sbatch cluster/validate_rl.slurm main` | 大网的验证结果、单选和融合策略 |
+| 选择保底方案 | `sbatch cluster/train_pool.slurm direct_A direct_B direct_C`，再运行 `sbatch cluster/train_large.slurm direct_large` 和 `sbatch cluster/validate_rl.slurm fallback` | 一步大网、固定组合、可停止的自适应策略 |
+
+四步方案重试通过时，将第三项的数据和模型限定为重试版本，并给 `validate_rl.slurm main` 增加第二个参数 `diverse`。性能较弱的基线仍保留在结果中。
+
+## 冻结测试
+
+`mri_sr.protocol` 只用验证结果生成指定方案的测试协议。只有在训练、路线和比较指标全部确定后，才冻结权重指纹并提交测试。
+
+```bash
+python -m mri_sr.protocol --root .. --mode main --output ../logs/protocol.json
+python -m mri_sr.freeze --root .. --protocol ../logs/protocol.json --output ../logs/frozen.json
+sbatch --output=../logs/%x-%j.out cluster/final.slurm ../logs/frozen.json
+```
+
+模型、策略和受试者数据清单须匹配冻结记录。作业中断时使用相同协议和 GPU 型号续跑。先在每人内平均切片指标，再对受试者做配对 bootstrap。主要结果保存在 `../logs/final/summary.json`。
+
+## 图表与报告
+
+```bash
+python -m mri_sr.synthetic --output results --episodes 20000
+python -m mri_sr.result_figures --results results
+python report/build_report.py --output report/研究报告.pdf
+```
+
+相关性热图由 `python -m mri_sr.correlations --cache <验证路线缓存> --output results` 生成。报告需 XeLaTeX、CTeX 和 Fandol。演示源位于 `slides/`，使用 Artifact Tool 构建，读取与报告相同的保存结果。
