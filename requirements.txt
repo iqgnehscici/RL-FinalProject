@@ -1,0 +1,8 @@
+# Install torch 2.5.1 separately from the appropriate PyTorch wheel index.
+numpy==1.26.4
+scipy==1.14.1
+nibabel==5.3.2
+scikit-image==0.24.0
+pandas==2.2.3
+matplotlib==3.9.4
+scikit-learn==1.5.2
