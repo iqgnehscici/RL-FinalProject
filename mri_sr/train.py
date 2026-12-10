@@ -24,6 +24,8 @@ MODELS = {
     "large": {"width": 128, "levels": 3},
     "medium": {"width": 56, "levels": 3},
 }
+MODELS.update({f"direct_{name}": settings for name, settings in list(MODELS.items())
+               if name != "regression"})
 STEP_PROBABILITIES = {
     "A": (0.1, 0.1, 0.4, 0.4),
     "B": (0.4, 0.4, 0.1, 0.1),
@@ -45,6 +47,26 @@ def restore_model(path, device):
 
 def image_mse(output, target, k):
     return ((output.float() - target.float()).square().mean(dim=(1, 2, 3)) * k.square())
+
+
+def direct_variant(name):
+    return name == "regression" or name.startswith("direct_")
+
+
+def training_loss(prediction, target, variant):
+    loss = F.mse_loss(prediction, target)
+    if variant in ("C", "direct_B", "direct_C"):
+        weight = 0.5 if variant != "direct_B" else 1.0
+        axes = (-1, -2) if variant != "direct_B" else (-1,)
+        for axis in axes:
+            loss = loss + weight * F.mse_loss(
+                torch.diff(prediction.float(), dim=axis), torch.diff(target, dim=axis)
+            )
+    if variant == "direct_A":
+        low_prediction = F.avg_pool2d(prediction.float(), 4)
+        low_target = F.avg_pool2d(target, 4)
+        loss = loss + 0.5 * F.mse_loss(low_prediction, low_target)
+    return loss
 
 
 @torch.inference_mode()
@@ -88,10 +110,10 @@ def train(args):
     scaler = torch.amp.GradScaler(device.type, enabled=device.type == "cuda")
     probabilities = torch.tensor(STEP_PROBABILITIES.get(args.variant, (0.25,) * 4), device=device)
     rng = torch.Generator(device=device).manual_seed(args.seed + 1)
-    regression = args.variant == "regression"
+    regression = direct_variant(args.variant)
     args.output.mkdir(parents=True, exist_ok=True)
     latest = args.output / "latest.pt"
-    best, step = float("inf"), 0
+    best, step, stale = float("inf"), 0, 0
     run_settings = {
         "variant": args.variant, "schedule": args.schedule, "batch_size": args.batch_size,
         "seed": args.seed, "architecture": MODELS[args.variant],
@@ -106,6 +128,7 @@ def train(args):
         scaler.load_state_dict(state["scaler"])
         rng.set_state(state["rng"])
         best, step = state["best"], state["step"]
+        stale = state.get("stale", 0)
         print(f"Resuming at step {step}", flush=True)
     if step >= args.steps:
         return
@@ -135,12 +158,7 @@ def train(args):
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast(device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             prediction = model(state, lq, t)
-            loss = F.mse_loss(prediction, target)
-            if args.variant == "C":
-                for axis in (-1, -2):
-                    loss = loss + 0.5 * F.mse_loss(
-                        torch.diff(prediction.float(), dim=axis), torch.diff(target, dim=axis)
-                    )
+            loss = training_loss(prediction, target, args.variant)
         scaler.scale(loss).backward()
         scaler.step(optimizer)
         scaler.update()
@@ -153,8 +171,9 @@ def train(args):
             raise RuntimeError("Training or validation produced a non-finite metric.")
         improved = stats["mse"] < best
         best = min(best, stats["mse"])
+        stale = 0 if improved else stale + 1
         payload = {
-            **run_settings, "settings": run_settings, "step": step, "best": best,
+            **run_settings, "settings": run_settings, "step": step, "best": best, "stale": stale,
             "model": model.state_dict(), "optimizer": optimizer.state_dict(),
             "scaler": scaler.state_dict(), "rng": rng.get_state(), "metrics": stats,
         }
@@ -164,6 +183,9 @@ def train(args):
         with (args.output / "metrics.jsonl").open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(stats) + "\n")
         print(json.dumps(stats), flush=True)
+        if args.patience and stale >= args.patience:
+            print(f"Early stop after {stale} validations without improvement.", flush=True)
+            break
         model.train()
 
 
@@ -178,6 +200,7 @@ def main():
     parser.add_argument("--validation-patches", type=int, default=32)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--patience", type=int, default=0)
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     args = parser.parse_args()
