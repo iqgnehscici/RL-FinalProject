@@ -1,0 +1,98 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173747}
+\definecolor{accent}{HTML}{067A78}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SI252 强化学习}
+\fancyhead[R]{\small 预算约束下的 MRI 超分}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{5pt}
+\ctexset{section={format=\Large\bfseries\color{ink}},subsection={format=\large\bfseries\color{accent}}}
+\newcommand{\EE}{\mathbb E}
+\graphicspath{{../results/}}
+\begin{document}
+{\small\color{accent} SI252 \quad 强化学习课程项目}
+\vspace{8mm}
+
+{\huge\bfseries\color{ink} 小网络、共同错误\par}
+\vspace{2mm}
+{\LARGE 预算约束下 MRI 超分辨率的序列强化学习\par}
+\vspace{3mm}
+{\large Small Networks, Shared Mistakes\par}
+
+\section*{摘要}
+四个小型网络参与二维脑 MRI 的两倍超分。每次去噪可调用一个网络，也可融合两个预测。我们研究错误结构怎样限制协作收益，逐块调整路线能否胜过固定顺序，以及质量、成本、延迟和失效条件如何改变小模型与大模型的比较。
+\IfFileExists{results.tex}{\input{results.tex}}{\par 当前版本记录已完成的预处理、D 网络验证和合成实验。其余 MRI 结果等待冻结测试。}
+
+\section{前期单步路由}
+前一期实验 E3 在已知潜在最优臂的合成分类环境中训练上下文路由器。能力差距 $\delta$ 为 0、0.1、0.2、0.3 时，20{,}000 轮累计伪遗憾分别为 0、233.68、115.54、80.94。对于正差距，更强的专家优势使可观测的识别代价更低。这些为十个种子的有限时域结果。前期的投票和乳腺癌分类讨论收录于附录。
+
+\section{理论}
+\subsection{选择与融合}
+若两个网络的块误差联合正态，边际均值为 $\mu$、标准差为 $s$、相关为 $r$，则误差差值的方差为 $2s^2(1-r)$。用 $\min(a,b)=(a+b-|a-b|)/2$ 得
+\[
+\EE\min(e_1,e_2)=\mu-s\sqrt{(1-r)/\pi}.
+\]
+逐像素误差向量的归一化内积记为 $\rho$。两个网络有相等的均方误差 $e$ 时，平均预测的误差为 $e(1+\rho)/2$。要在单次预测上严格胜过误差 $E_L$ 的大网，需要 $\rho<2E_L/e-1$。两式都描述单次预测，四步采样还取决于误差在后续步骤的传播。
+\subsection{通信与学习}
+记 $b$ 为由可观测信号构造的信念状态、$i$ 为当前网络、$a$ 为动作。若每次调用为一单位成本，消息单价为 $c$，则
+\[
+J_t(b,i)=\min_a\{\lambda[n(a)+c\,m(i,a)]
++\EE[J_{t+1}(b',i')\mid b,i,a]\}.
+\]
+一次切换要带来超过 $\lambda c$ 的预期误差减少，平均预算用投影对偶更新。对一次选整条路线的 LinUCB，若条件期望奖励线性、噪声条件次高斯，达到最优候选的期望差为累计伪遗憾除以轮数。第一个结果讨论可部署策略需要识别的模型优势，后一个结果给出单步学习代价。DQN 的近似误差另行分析。
+
+\section{数据与方法}
+使用 IXI 的 PD 加权脑 MRI，HQ 与已上采样的 LQ 都是 $240\times240$。逐受试者用 $k=\langle LQ,HQ\rangle/\langle LQ,LQ\rangle$ 校正尺度。网络输入为原 LQ，训练目标为 $HQ/k$，评分用乘回 $k$ 的预测与原 HQ。测试评分的配对比例利用测试 HQ，部署时恢复真实强度需要独立标定。强度比例和 HQ 都不进入路由观测。
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+集合 & 受试者 & 切片对 & LQ (dB) & 校正 LQ (dB) \\
+\midrule
+训练 & 101 & 9{,}696 & 27.82 & 32.74 \\
+验证 & 32 & 3{,}072 & 29.03 & 33.34 \\
+测试 & 43 & 4{,}128 & 28.55 & 33.71 \\
+\bottomrule
+\end{tabular}
+\end{center}
+去噪训练和早停分别使用 85 和 16 人，路由训练和调整分别使用 20 和 12 人。固定种子 2026 生成分组。每图在两个方向分别以 0、44、88、132、176 为起点取 $64\times64$ 块。LQ 中超过 0.05 的像素不足一成时直通。重叠区域用正值 Hann 权重拼接。PSNR 和 SSIM 的强度范围固定为 1。
+
+输入 $y$ 从四步残差移位开始，$x_t=x_0+\eta_t(y-x_0)+\kappa\sqrt{\eta_t}\epsilon$。网络预测 $x_0$。D 在调参受试者上选出 $\eta=(0,.04,.40,.75,1)$、$\kappa=.10$。A 为带低分辨率注意力的深层网络，B 为浅层卷积网络，C 侧重高频差异，D 均匀采样。每个小模型一次调用的 MAC 为 815.2M 至 869.6M。大模型使用同类 128 通道主干，分别评估切块与整图。
+
+单选的动作空间是四个模型。每次换网多收 $c$。双网动作把当前块传给另一网并取回预测，另计两条消息，若当前网不在动作组合中再计一次迁移。路由观测包括 LQ 的亮度、方差、梯度及局部高频、当前预测与 LQ 的差异、预测变化等。双网分歧在上一轮有两次预测时可用。通过前缀树枚举 256 条单选路径，每个块用 340 次小网调用。使用训练集合选择固定顺序，测试策略时以受试者为单位 bootstrap。
+
+\section{合成实验}
+以四种块类型和二值误差状态构成四阶段链，训练表格 Q、单步 LinUCB 并穷举固定顺序。动态规划给出已知转移下的精确最优值。共享难度参数控制专长差异，方向参数控制融合残差内积。7 档难度与 6 档通信价构成 42 点网格，每点使用固定种子。Q 分别在 32 个点优于最佳固定和 LinUCB，距离 DP 的平均损失差为 0.0181。图中正的前两项表示 Q 损失更低。
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{synthetic_regions.png}
+\end{center}
+
+\IfFileExists{mri_results.tex}{\input{mri_results.tex}}{}
+
+\section{讨论与局限}
+逐块计算可分配到不同设备，单块内部的反向调用依赖上一步输出，需要串行执行。两张预测可并行时，总时延还受路由、传输与合并影响。十万台低成本笔记本在有足够独立块时能增加并行吞吐，同一块的关键路径取决于每步的设备速度和通信。单 GPU 测量同时报告延迟和吞吐，跨机网络时间要由部署带宽和调度进一步估计。
+
+IXI 切片来自同一类任务，尚未检验不同成像对比、病种和降采样流程。校正比例从成对体数据得出，结论适用于此评分协议。共同错误以受试者隔离的验证质量检验，图像块间存在空间相关性。模型输出是重建估计，临床诊断能力未评价。
+
+\section*{成员贡献}
+\IfFileExists{contributions.tex}{\input{contributions.tex}}{课程提交版按团队实际分工填写。}
+
+\appendix
+\section{前期分类实验}
+前期 E1 和 E2 用独立及共享噪声的多数投票画出胜负边界，E3 至 E6 分析上下文路由、策略对照、模型失效和级联。真实 Wisconsin Diagnostic Breast Cancer 实验用验证集上的题型误差和 CPU 成本选择不同分类器。任务、损失和耗时指标与 MRI 超分不同，因此正文仅借鉴单步路由的学习结构。
+
+\begin{thebibliography}{9}
+\bibitem{oms} E. Liu et al. \textit{OMS-DPM: Optimizing the Model Schedule for Diffusion Probabilistic Models}. \href{https://arxiv.org/abs/2306.08860}{arXiv:2306.08860}.
+\bibitem{resshift} Z. Yue, J. Wang, C. C. Loy. \textit{ResShift: Efficient Diffusion Model for Image Super-resolution by Residual Shifting}. \href{https://arxiv.org/abs/2307.12348}{arXiv:2307.12348}.
+\bibitem{ressrdiff} M. Safari et al. \textit{MRI super-resolution reconstruction using efficient diffusion probabilistic model with residual shifting}. \href{https://arxiv.org/abs/2503.01576}{arXiv:2503.01576}.
+\bibitem{linucb} W. Chu, L. Li, L. Reyzin, R. E. Schapire. Contextual Bandits with Linear Payoff Functions. \textit{AISTATS}, 2011.
+\bibitem{dqn} H. van Hasselt, A. Guez, D. Silver. Deep Reinforcement Learning with Double Q-learning. \textit{AAAI}, 2016.
+\bibitem{ixi} \href{https://brain-development.org/ixi-dataset/}{IXI Dataset}, Imperial College London.
+\end{thebibliography}
+\end{document}
