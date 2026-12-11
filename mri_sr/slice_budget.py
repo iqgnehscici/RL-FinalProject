@@ -49,7 +49,7 @@ def affordable(cost, remaining, blocks_left):
 
 
 def replay(data, budget, predict):
-    remaining = budget * data.length
+    remaining = float(budget) * data.length
     selected = np.zeros(data.active.shape, dtype=int)
     for step in range(data.active.shape[1]):
         rows = np.flatnonzero(data.active[:, step])
