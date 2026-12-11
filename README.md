@@ -86,3 +86,5 @@ python -m mri_sr.round2_figures --results results/round2
 ```
 
 异构选择以每块为单位，预算对同一批验证块取平均。监督选择器使用训练块拟合的收益预测，oracle 使用验证真值估算上限。第一轮冻结测试和报告独立归档。
+
+逐片硬预算版本使用 `upgrade_cache --slices-per-subject 12`，默认切片抽样种子为 2031。按固定块 ID 顺序处理，每次只读当前块 LQ 特征、进度和余额。七档结果由 `python -m mri_sr.slice_budget --cache <缓存目录> --output <基线JSON>` 生成。训练作业以相同缓存和基线 JSON 调用 `mri_sr.slice_dqn`，产出逐种子权重和 `evaluation.json`。用 `python -m mri_sr.slice_figures --input <汇总JSON> --output <图路径>` 出图。统计单位为受试者，评价量为前景块平均 MSE。
