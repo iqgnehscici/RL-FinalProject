@@ -40,13 +40,39 @@ def predict(network, observations, patches):
     return prefix
 
 
-def train(train_cache, validation, budget, seed, updates, every, device, log):
+def fixed_cost_candidates(train_cache):
+    """Select the best fixed route at each discrete cost using training errors."""
+    costs = train_cache.route_costs
+    means = train_cache.mse.mean(axis=0, dtype=np.float64)
+    routes = []
+    for cost in np.unique(costs):
+        group = np.flatnonzero(costs == cost)
+        routes.append(group[means[group].argmin()])
+    return routes, means
+
+
+def match_fixed_cost(target, costs, routes, means):
+    """Minimize training MSE among fixed-route mixtures at the given mean cost."""
+    target = float(np.clip(target, costs[routes[0]], costs[routes[-1]]))
+    candidates = [(means[i], i, i, 0.0) for i in routes if costs[i] == target]
+    for low in routes:
+        for high in routes:
+            if costs[low] < target < costs[high]:
+                weight = (target - costs[low]) / (costs[high] - costs[low])
+                loss = (1 - weight) * means[low] + weight * means[high]
+                candidates.append((loss, low, high, weight))
+    _, low, high, weight = min(candidates)
+    return low, high, weight
+
+
+def train(train_cache, validation, budget, evaluation_budget, seed, updates, every, device, log):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     v_mse, subjects = validation.mse, validation.keys[:, 0]
     costs = train_cache.route_costs
-    feasible = np.flatnonzero(costs <= budget)
+    feasible = np.flatnonzero(costs <= evaluation_budget)
     fixed = int(feasible[train_cache.mse[:, feasible].mean(axis=0).argmin()])
+    routes, means = fixed_cost_candidates(train_cache)
     baseline = v_mse[:, fixed]
     centered = train_cache.mse[:, fixed, None] - train_cache.mse
     scale = max(float(centered.std()), 1e-8)
@@ -93,15 +119,33 @@ def train(train_cache, validation, budget, seed, updates, every, device, log):
             selected = predict(online, validation_states, patches).cpu().numpy()
             error, cost = validation.outcomes(selected)
             quality = compare(baseline, error, subjects, seed=2026)
+            mean_cost = float(cost.mean())
+            low, high, weight = match_fixed_cost(mean_cost, costs, routes, means)
+            matched_cost = (1 - weight) * costs[low] + weight * costs[high]
+            if not np.isclose(matched_cost, mean_cost, rtol=0, atol=1e-9):
+                raise RuntimeError("Fixed-route mixture did not match validation cost.")
+            matched_error = (1 - weight) * v_mse[:, low] + weight * v_mse[:, high]
+            matched = compare(matched_error, error, subjects, seed=2026)
             row = {
                 "seed": seed, "price": train_cache.c, "update": update, "fixed": route_label(fixed),
-                "validation_cost": float(cost.mean()), "dual": dual,
+                "validation_cost": mean_cost, "dual": dual,
                 "mse": quality["candidate_mse"], "relative_reduction": quality["relative_reduction"],
                 "relative_ci_low": quality["relative_reduction_ci95"][0],
                 "relative_ci_high": quality["relative_reduction_ci95"][1],
+                "training_budget": budget, "evaluation_budget": evaluation_budget,
+                "budget_pass": mean_cost <= evaluation_budget + 1e-7,
+                "matched_fixed_low": route_label(low), "matched_fixed_high": route_label(high),
+                "matched_high_weight": weight, "matched_cost": matched_cost,
+                "matched_mse": matched["baseline_mse"],
+                "matched_mse_reduction": matched["mse_reduction"],
+                "matched_mse_ci_low": matched["mse_reduction_ci95"][0],
+                "matched_mse_ci_high": matched["mse_reduction_ci95"][1],
+                "matched_relative_reduction": matched["relative_reduction"],
+                "matched_relative_ci_low": matched["relative_reduction_ci95"][0],
+                "matched_relative_ci_high": matched["relative_reduction_ci95"][1],
             }
             log.writerow(row)
-            priority = (row["validation_cost"] > budget + 1e-7, row["mse"])
+            priority = (not row["budget_pass"], row["mse"])
             if best is None or priority < best[0]:
                 best = priority, row
     return best[1]
@@ -116,14 +160,21 @@ def main():
     parser.add_argument("--updates", type=int, default=50000)
     parser.add_argument("--every", type=int, default=1000)
     parser.add_argument("--budget", type=float, default=5.0)
+    parser.add_argument("--evaluation-budget", type=float,
+                        help="Validation budget and fixed reward reference; defaults to --budget.")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
-    if min(args.updates, args.every) < 1 or args.budget < 4 or min(args.price) < 0:
+    evaluation_budget = args.budget if args.evaluation_budget is None else args.evaluation_budget
+    if min(args.updates, args.every) < 1 or min(args.budget, evaluation_budget) < 4 or min(args.price) < 0:
         parser.error("Updates, budget, or price outside the supported range")
     torch.set_num_threads(1)
     args.output.mkdir(parents=True, exist_ok=True)
     columns = ("seed", "price", "update", "fixed", "validation_cost", "dual", "mse",
-               "relative_reduction", "relative_ci_low", "relative_ci_high")
+               "relative_reduction", "relative_ci_low", "relative_ci_high",
+               "training_budget", "evaluation_budget", "budget_pass",
+               "matched_fixed_low", "matched_fixed_high", "matched_high_weight", "matched_cost",
+               "matched_mse", "matched_mse_reduction", "matched_mse_ci_low", "matched_mse_ci_high",
+               "matched_relative_reduction", "matched_relative_ci_low", "matched_relative_ci_high")
     best = []
     with (
         np.load(args.routes / "rl_train.npz") as train_data,
@@ -136,7 +187,7 @@ def main():
             train_cache = OfflineRoutes(train_data, price)
             validation = OfflineRoutes(valid_data, price, train_cache)
             for seed in args.seeds:
-                row = train(train_cache, validation, args.budget, seed, args.updates,
+                row = train(train_cache, validation, args.budget, evaluation_budget, seed, args.updates,
                             args.every, args.device, log)
                 best.append(row)
                 stream.flush()
