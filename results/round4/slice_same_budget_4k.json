@@ -270,6 +270,7 @@
           ]
         }
       },
+      "max_feasible_mean_cost": 1.4614373761241035,
       "paired_dqn": {
         "lq_gradient": {
           "subjects": 12,
@@ -836,6 +837,7 @@
           ]
         }
       },
+      "max_feasible_mean_cost": 1.99289571300073,
       "paired_dqn": {
         "lq_gradient": {
           "subjects": 12,
@@ -1402,6 +1404,7 @@
           ]
         }
       },
+      "max_feasible_mean_cost": 2.9937424566734427,
       "paired_dqn": {
         "lq_gradient": {
           "subjects": 12,
@@ -1968,6 +1971,7 @@
           ]
         }
       },
+      "max_feasible_mean_cost": 4.998077322344204,
       "paired_dqn": {
         "lq_gradient": {
           "subjects": 12,
@@ -2534,6 +2538,7 @@
           ]
         }
       },
+      "max_feasible_mean_cost": 7.997295743696992,
       "paired_dqn": {
         "lq_gradient": {
           "subjects": 12,
@@ -3100,6 +3105,7 @@
           ]
         }
       },
+      "max_feasible_mean_cost": 8.98270457702663,
       "paired_dqn": {
         "lq_gradient": {
           "subjects": 12,
@@ -3666,6 +3672,7 @@
           ]
         }
       },
+      "max_feasible_mean_cost": 9.482346552146115,
       "paired_dqn": {
         "lq_gradient": {
           "subjects": 12,
