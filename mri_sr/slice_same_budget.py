@@ -10,7 +10,9 @@ import torch
 
 from mri_sr.checkpoint_gate import compare
 from mri_sr.policies import q_network
-from mri_sr.slice_budget import BUDGETS, allocated_outcomes, fit_baselines, metrics, read_episodes
+from mri_sr.slice_budget import (
+    BUDGETS, allocated_outcomes, fit_baselines, metrics, read_episodes, subject_mean,
+)
 from mri_sr.slice_dqn import evaluate, summarize
 
 
@@ -34,6 +36,7 @@ def evaluate_weights(valid, directory, seeds):
 
 def write_table(path, rows):
     fields = ("budget", "method", "mse", "mean_cost", "mean_unused_budget",
+              "max_feasible_mean_cost", "remaining_feasible_spend",
               "over_budget_slices", "reference_dqn", "dqn_mse_reduction",
               "paired_ci95_low", "paired_ci95_high")
     with path.open("w", encoding="utf-8", newline="") as stream:
@@ -48,6 +51,8 @@ def write_table(path, rows):
                     "mse": result["vs_large"]["candidate_mse"],
                     "mean_cost": result["mean_cost"],
                     "mean_unused_budget": row["budget"] - result["mean_cost"],
+                    "max_feasible_mean_cost": row["max_feasible_mean_cost"],
+                    "remaining_feasible_spend": row["max_feasible_mean_cost"] - result["mean_cost"],
                     "over_budget_slices": result["over_budget_slices"],
                     "reference_dqn": row["reference_dqn"],
                     "dqn_mse_reduction": paired.get("mse_reduction"),
@@ -66,6 +71,7 @@ def main():
     train, valid = read_episodes(args.cache)
     baselines, causal, full_slice = fit_baselines(train, valid, BUDGETS)
     oracle = allocated_outcomes(valid, valid.errors, BUDGETS)
+    max_cost = allocated_outcomes(valid, np.broadcast_to(-valid.cost, valid.errors.shape), BUDGETS)
     seeds = list(range(2026, 2031))
     runs = {"dqn_4000": evaluate_weights(valid, args.short_weights, seeds)}
     reference = "dqn_4000"
@@ -90,6 +96,7 @@ def main():
                   for name, error in errors.items() if name != reference}
         rows.append({
             "budget": budget, "reference_dqn": reference, "policies": policies,
+            "max_feasible_mean_cost": subject_mean(max_cost[index][1], valid.subject),
             "paired_dqn": paired, "dqn_by_seed": seeds_at_budget,
             "reference_beats_all_baselines": all(
                 paired[name]["mse_reduction_ci95"][0] > 0 for name in BASELINES
