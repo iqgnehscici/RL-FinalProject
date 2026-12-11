@@ -28,6 +28,12 @@ def main():
     for name, rows in comparison.items():
         ax.plot([row["mean_cost"] for row in rows],
                 [1e6 * row["vs_large"]["candidate_mse"] for row in rows], label=name, marker="o")
+    matched = [row["matched_gradient"] for row in results.get("dqn_results", [])
+               if row["matched_gradient"]["matched"]]
+    if matched:
+        ax.scatter([row["expected_cost"] for row in matched],
+                   [1e6 * row["dqn_vs_gradient"]["baseline_mse"] for row in matched],
+                   marker="+", color="0.35", label="LQ gradient at DQN cost")
     large = points[0]["oracle"]["vs_large"]["baseline_mse"] * 1e6
     regression = points[0]["oracle"]["vs_regression"]["baseline_mse"] * 1e6
     ax.scatter([results["cost"][0], results["cost"][1]], [regression, large],
