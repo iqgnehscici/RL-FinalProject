@@ -34,8 +34,10 @@ def plot_budget(result, output):
     plt.close(fig)
 
 
-def plot_learning(rows, output, show_dual=False):
+def plot_learning(rows, output, show_dual=False, matched_cost=False):
     prices = sorted({float(row["price"]) for row in rows})
+    gain = "matched_relative_reduction" if matched_cost else "relative_reduction"
+    quality_label = "MSE above cost-matched fixed mix (%)" if matched_cost else "Validation MSE above fixed (%)"
     columns = 3 if show_dual else 2
     fig, axes = plt.subplots(len(prices), columns, figsize=(5 * columns, 3.5 * len(prices)),
                              squeeze=False, layout="constrained")
@@ -46,7 +48,7 @@ def plot_learning(rows, output, show_dual=False):
             history = sorted((row for row in group if row["seed"] == seed),
                              key=lambda row: int(row["update"]))
             step = [int(row["update"]) for row in history]
-            line = quality.plot(step, [-100 * float(row["relative_reduction"]) for row in history],
+            line = quality.plot(step, [-100 * float(row[gain]) for row in history],
                                 lw=1, label=seed)[0]
             spending.plot(step, [float(row["validation_cost"]) for row in history],
                           color=line.get_color(), lw=1)
@@ -54,9 +56,10 @@ def plot_learning(rows, output, show_dual=False):
                 panels[2].plot(step, [float(row["dual"]) for row in history],
                                color=line.get_color(), lw=1)
         quality.axhline(0, color="black", ls="--", lw=1)
-        quality.axhline(0.5, color="gray", ls=":", lw=1)
+        if not matched_cost:
+            quality.axhline(0.5, color="gray", ls=":", lw=1)
         spending.axhline(5, color="black", ls="--", lw=1)
-        quality.set(ylabel="Validation MSE above fixed (%)", title=f"Communication price {price:g}")
+        quality.set(ylabel=quality_label, title=f"Communication price {price:g}")
         spending.set(ylabel="Mean validation cost", title=f"Communication price {price:g}")
         if show_dual:
             panels[2].set(ylabel="Dual variable λ", title=f"Communication price {price:g}")
@@ -72,11 +75,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--learning", type=Path, help="Plot this learning CSV with the dual variable.")
+    parser.add_argument("--matched-cost", action="store_true", help="Compare with the matched fixed-route mix.")
     args = parser.parse_args()
+    if args.matched_cost and args.learning is None:
+        parser.error("--matched-cost requires --learning")
     if args.learning is not None:
         with args.learning.open(encoding="utf-8", newline="") as stream:
             plot_learning(list(csv.DictReader(stream)), args.results / f"{args.learning.stem}.png",
-                          show_dual=True)
+                          show_dual=True, matched_cost=args.matched_cost)
         return
     with (args.results / "upgrade_budget.json").open(encoding="utf-8") as stream:
         plot_budget(json.load(stream), args.results / "upgrade_quality_cost.png")

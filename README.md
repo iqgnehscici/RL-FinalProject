@@ -99,6 +99,16 @@ python -m mri_sr.round2_figures --results results/round2 \
 
 逐种子预算判断见 `results/round2/dqn_price_50000.csv`，统一使用第 50,000 次更新处的指标。
 
+新版正通信价实验在 Slurm 的指定 V100 上将训练预算设为 4.9，验证仍按 5 判定。主比较使用在 DQN 实际平均成本下、由训练受试者选出的最优固定路线组合。每个种子报告匹配成本、MSE 差和受试者配对区间。
+
+```bash
+python -m mri_sr.route_dqn_refit --routes "$RUN_ROOT/logs/routes" \
+    --output "$RUN_ROOT/logs/round4/refit-49" --price 1 0.1 0.25 0.5 2 \
+    --budget 4.9 --evaluation-budget 5
+python -m mri_sr.round2_figures --results results/round4 \
+    --learning results/round4/dqn_budget49_learning.csv --matched-cost
+```
+
 异构选择以每块为单位，预算对同一批验证块取平均。监督选择器使用训练块拟合的收益预测，oracle 使用验证真值估算上限。第一轮冻结测试和报告独立归档。
 
 逐片硬预算版本使用 `upgrade_cache --slices-per-subject 12`，默认切片抽样种子为 2031。按固定块 ID 顺序处理，每次只读当前块 LQ 特征、进度和余额。七档结果由 `python -m mri_sr.slice_budget --cache <缓存目录> --output <基线JSON>` 生成。训练作业以相同缓存和基线 JSON 调用 `mri_sr.slice_dqn`，产出逐种子权重和 `evaluation.json`。用 `python -m mri_sr.slice_figures --input <汇总JSON> --output <图路径>` 出图。统计单位为受试者，评价量为前景块平均 MSE。
