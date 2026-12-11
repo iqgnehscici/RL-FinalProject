@@ -71,3 +71,18 @@ python report/build_report.py --output report/研究报告.pdf
 相关性热图由 `python -m mri_sr.correlations --cache <验证路线缓存> --output results` 生成。报告需 XeLaTeX、CTeX 和 Fandol。演示源位于 `slides/`，使用 Artifact Tool 构建，读取与报告相同的保存结果。
 
 包含重建样例的版本使用最终作业生成的 `logs/final/reconstruction_examples.png`。报告构建时传入 `--examples logs/final/reconstruction_examples.png`。幻灯片脚本的位置参数依次为 Artifact Tool 包目录、演示技能目录、校验 Python、输出文件，以及可选的样例图路径。
+
+## 第二轮补强实验
+
+复用第一轮冻结模型和路线缓存。从 `code/` 执行，`RUN_ROOT` 指向含 `data/`、`checkpoints/` 和 `logs/routes/` 的目录。
+
+```bash
+python -m mri_sr.route_diagnostics --routes "$RUN_ROOT/logs/routes" --output results/round2/route_diagnostics.json
+# 在 Slurm 的指定 V100 上运行以下缓存与训练入口。
+python -m mri_sr.upgrade_cache --root "$RUN_ROOT" --routes "$RUN_ROOT/logs/routes" +    --frozen results/frozen_protocol.json --output "$RUN_ROOT/logs/round2/upgrade"
+python -m mri_sr.route_dqn_refit --routes "$RUN_ROOT/logs/routes" +    --output "$RUN_ROOT/logs/round2/dqn-c0" --price 0
+python -m mri_sr.upgrade_budget --cache "$RUN_ROOT/logs/round2/upgrade" +    --output results/round2/upgrade_budget.json
+python -m mri_sr.round2_figures --results results/round2
+```
+
+异构选择以每块为单位，预算对同一批验证块取平均。监督选择器使用训练块拟合的收益预测，oracle 使用验证真值估算上限。第一轮冻结测试和报告独立归档。

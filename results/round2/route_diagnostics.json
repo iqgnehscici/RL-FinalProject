@@ -1,0 +1,149 @@
+{
+  "fixed": "DCAB",
+  "communication_price": 0,
+  "relative_noninferiority_margin": 0.005,
+  "uniform_random": {
+    "subjects": 12,
+    "baseline_mse": 0.00021697494958061725,
+    "candidate_mse": 0.00022597704082727432,
+    "mse_reduction": -9.002086699183565e-06,
+    "mse_reduction_ci95": [
+      -1.2266343173905624e-05,
+      -5.884912809506205e-06
+    ],
+    "relative_reduction": -0.04148906096816063,
+    "relative_reduction_ci95": [
+      -0.04481624336913228,
+      -0.03749001603573561
+    ]
+  },
+  "hindsight_oracle": {
+    "subjects": 12,
+    "baseline_mse": 0.00021697494958061725,
+    "candidate_mse": 0.00021109309454914182,
+    "mse_reduction": 5.881877314095618e-06,
+    "mse_reduction_ci95": [
+      4.563998572848504e-06,
+      7.222413955787488e-06
+    ],
+    "relative_reduction": 0.027108555659651756,
+    "relative_reduction_ci95": [
+      0.023900288622826338,
+      0.031292540952563286
+    ]
+  },
+  "validation_reward_std_mse_units": {
+    "raw": 0.00024004236911423504,
+    "centered": 1.6955056707956828e-05
+  },
+  "ablation": [
+    {
+      "centered_reward": false,
+      "route_history": false,
+      "quality": {
+        "subjects": 12,
+        "baseline_mse": 0.00021697494958061725,
+        "candidate_mse": 0.0002223866176791489,
+        "mse_reduction": -5.411673100752523e-06,
+        "mse_reduction_ci95": [
+          -7.3860671818692936e-06,
+          -3.5765569805334973e-06
+        ],
+        "relative_reduction": -0.024941464886069298,
+        "relative_reduction_ci95": [
+          -0.03159028235822916,
+          -0.01851899358443916
+        ],
+        "noninferior": false
+      },
+      "hindsight_action_regret_mse_by_depth": [
+        8.496036538000825e-07,
+        2.22987680587039e-06,
+        6.507854160749579e-06,
+        1.7062168401101488e-06
+      ],
+      "distinct_routes": 58
+    },
+    {
+      "centered_reward": false,
+      "route_history": true,
+      "quality": {
+        "subjects": 12,
+        "baseline_mse": 0.00021697494958061725,
+        "candidate_mse": 0.00021994042617734522,
+        "mse_reduction": -2.965482053696178e-06,
+        "mse_reduction_ci95": [
+          -4.203829109883372e-06,
+          -1.7855232670171978e-06
+        ],
+        "relative_reduction": -0.01366739347577095,
+        "relative_reduction_ci95": [
+          -0.01733692274428904,
+          -0.009896961553022266
+        ],
+        "noninferior": false
+      },
+      "hindsight_action_regret_mse_by_depth": [
+        7.84704693520174e-07,
+        2.432704647503669e-06,
+        4.072868266054759e-06,
+        1.5570801323860906e-06
+      ],
+      "distinct_routes": 83
+    },
+    {
+      "centered_reward": true,
+      "route_history": false,
+      "quality": {
+        "subjects": 12,
+        "baseline_mse": 0.00021697494958061725,
+        "candidate_mse": 0.00021757179638370872,
+        "mse_reduction": -5.968540790490806e-07,
+        "mse_reduction_ci95": [
+          -1.087121222553833e-06,
+          -8.503058701592193e-08
+        ],
+        "relative_reduction": -0.0027507971972227097,
+        "relative_reduction_ci95": [
+          -0.004223791509866714,
+          -0.0004987404405255808
+        ],
+        "noninferior": true
+      },
+      "hindsight_action_regret_mse_by_depth": [
+        7.21157178418252e-07,
+        1.8500616446222766e-06,
+        2.2437289122952584e-06,
+        1.6637782411047892e-06
+      ],
+      "distinct_routes": 27
+    },
+    {
+      "centered_reward": true,
+      "route_history": true,
+      "quality": {
+        "subjects": 12,
+        "baseline_mse": 0.00021697494958061725,
+        "candidate_mse": 0.0002172475215047598,
+        "mse_reduction": -2.7261134505351947e-07,
+        "mse_reduction_ci95": [
+          -6.061873889962043e-07,
+          5.7313430534833196e-08
+        ],
+        "relative_reduction": -0.0012564185308292508,
+        "relative_reduction_ci95": [
+          -0.0028784615162294356,
+          0.0002758771319349762
+        ],
+        "noninferior": true
+      },
+      "hindsight_action_regret_mse_by_depth": [
+        5.480971931130327e-07,
+        1.8163808140532925e-06,
+        2.025005984525782e-06,
+        1.765003510456608e-06
+      ],
+      "distinct_routes": 37
+    }
+  ]
+}

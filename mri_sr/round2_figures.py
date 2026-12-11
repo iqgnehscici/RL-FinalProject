@@ -1,0 +1,76 @@
+"""Plot the budget pilot and the five-seed DQN learning curves."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
+import numpy as np
+
+
+def plot_budget(result, output):
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True, layout="constrained")
+    for ax, (mode, records) in zip(axes, result["modes"].items()):
+        budgets = records["budgets"]
+        for method, label, marker in (
+            ("oracle", "Hindsight oracle", "d"),
+            ("supervised", "Supervised gain", "o"),
+            ("matched_threshold", "LQ gradient", "^"),
+        ):
+            policy = [item[method] for item in budgets]
+            ax.plot([row["cost"] for row in policy],
+                    [1e6 * row["vs_large"]["candidate_mse"] for row in policy],
+                    marker=marker, label=label)
+        ax.axhline(1e6 * result["large_mse"], color="black", lw=1, ls="--", label="All large")
+        ax.axhline(1e6 * result["regression_mse"], color="gray", lw=1, ls=":", label="All regression")
+        ax.set(title=mode.capitalize(), xlabel="Actual mean cost per patch")
+        ax.grid(alpha=0.2)
+    axes[0].set_ylabel("Validation MSE × 10⁶")
+    axes[0].legend(fontsize=8)
+    fig.savefig(output, dpi=165)
+    plt.close(fig)
+
+
+def plot_learning(rows, output):
+    prices = sorted({float(row["price"]) for row in rows})
+    fig, axes = plt.subplots(len(prices), 2, figsize=(10, 3.5 * len(prices)),
+                             squeeze=False, layout="constrained")
+    for (quality, spending), price in zip(axes, prices):
+        group = [row for row in rows if float(row["price"]) == price]
+        for seed in sorted({row["seed"] for row in group}):
+            history = [row for row in group if row["seed"] == seed]
+            step = [int(row["update"]) for row in history]
+            line = quality.plot(step, [-100 * float(row["relative_reduction"]) for row in history],
+                                lw=1, label=seed)[0]
+            spending.plot(step, [float(row["validation_cost"]) for row in history],
+                          color=line.get_color(), lw=1)
+        quality.axhline(0, color="black", ls="--", lw=1)
+        quality.axhline(0.5, color="gray", ls=":", lw=1)
+        spending.axhline(5, color="black", ls="--", lw=1)
+        quality.set(ylabel="Validation MSE above fixed (%)", title=f"Communication price {price:g}")
+        spending.set(ylabel="Mean validation cost", title=f"Communication price {price:g}")
+        for ax in (quality, spending):
+            ax.set_xlabel("Updates")
+            ax.grid(alpha=0.2)
+    axes[0, 0].legend(ncol=min(5, len(np.unique([row["seed"] for row in rows]))), fontsize=8)
+    fig.savefig(output, dpi=165)
+    plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, required=True)
+    args = parser.parse_args()
+    with (args.results / "upgrade_budget.json").open(encoding="utf-8") as stream:
+        plot_budget(json.load(stream), args.results / "upgrade_quality_cost.png")
+    learning = args.results / "dqn_c0_learning.csv"
+    if learning.exists():
+        with learning.open(encoding="utf-8", newline="") as stream:
+            plot_learning(list(csv.DictReader(stream)), args.results / "dqn_c0_learning.png")
+
+
+if __name__ == "__main__":
+    main()
