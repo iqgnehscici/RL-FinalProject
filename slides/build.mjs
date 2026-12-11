@@ -20,6 +20,12 @@ const resultPaths = {
   final: "final_summary.json",
 };
 const results = {};
+try {
+  await fs.access(path.join(root, "results", "offline_validation.csv"));
+  results.offline = true;
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
 for (const [name, filename] of Object.entries(resultPaths)) {
   try {
     results[name] = JSON.parse(await fs.readFile(path.join(root, "results", filename), "utf8"));

@@ -1,7 +1,10 @@
 export function content(results) {
   const log = "Progress/experiment_log.md";
   const numbers = results.training
-    ? Object.entries(results.training).map(([model, row]) => [model, row.psnr.toFixed(2) + " dB"])
+    ? [
+        ["四网 PSNR", [..."ABCD"].map(name => results.training[name].psnr.toFixed(2)).join("、") + " dB"],
+        ["一步回归", results.training.Regression.psnr.toFixed(2) + " dB"],
+      ]
     : [["D 最佳", "36.02 dB"], ["同批 LQ", "30.98 dB"]];
   const slides = [
     { title: "小网络、共同错误", subtitle: "预算约束下 MRI 超分辨率的序列强化学习", cover: true, source: log },
@@ -51,6 +54,9 @@ export function content(results) {
       ["逐块选择", (gate.adaptive_vs_fixed.relative_reduction * 100).toFixed(2) + "% 的相对 MSE 降幅"],
       ["多步上限", (gate.oracle_all_vs_last.relative_reduction * 100).toFixed(2) + "% 的相对 MSE 降幅"],
     ], source: "results/gate.json" });
+    slides.push({ title: "相同块上的误差高度相关", subtitle: "12 名验证受试者，768 个前景块",
+      image: "error_correlations.png", foot: "难度相关为 0.982 至 0.999，方向相关为 0.832 至 0.941。",
+      source: "results/error_correlations.csv" });
   } else {
     slides.push({ title: "四步枚举怎样检验动态选择", entries: [
       ["共享前缀", "256 条路线，每个块共 340 次调用"],
@@ -61,6 +67,13 @@ export function content(results) {
   if (results.fusion) {
     slides.push({ title: "验证集质量随平均成本变化", image: "quality_cost.png",
       foot: "选型和预算检查使用 12 名验证受试者。", source: "results/policy_validation.json" });
+  }
+  if (results.offline) {
+    slides.push({ title: "单选 DQN 在验证集上落后", subtitle: "六档通信价，每档五个随机种子", entries: [
+      ["对固定顺序", "30 次配对比较中，DQN 的 MSE 均显著较高"],
+      ["对 LinUCB", "27 次 DQN 显著较差，3 次区间跨零"],
+      ["成本", "通信价 0.25 时，DQN 平均成本 4.27，固定顺序为 4.75"],
+    ], source: "results/offline_validation.csv" });
   }
   if (results.final) {
     const metrics = results.final.metrics;
