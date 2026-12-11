@@ -23,15 +23,17 @@ def compare(a, b, subjects, seed=2026):
     rng = np.random.default_rng(seed)
     samples = rng.integers(len(ids), size=(10000, len(ids)))
     ci = np.quantile(difference[samples].mean(axis=1), [0.025, 0.975])
-    relative = difference[samples].mean(axis=1) / baseline[samples].mean(axis=1)
+    denominator = baseline[samples].mean(axis=1)
+    positive = denominator > 0
+    relative = difference[samples[positive]].mean(axis=1) / denominator[positive]
     return {
         "subjects": len(ids),
         "baseline_mse": float(baseline.mean()),
         "candidate_mse": float(candidate.mean()),
         "mse_reduction": float(difference.mean()),
         "mse_reduction_ci95": ci.tolist(),
-        "relative_reduction": float(difference.mean() / baseline.mean()),
-        "relative_reduction_ci95": np.quantile(relative, [0.025, 0.975]).tolist(),
+        "relative_reduction": float(difference.mean() / baseline.mean()) if baseline.mean() else None,
+        "relative_reduction_ci95": np.quantile(relative, [0.025, 0.975]).tolist() if len(relative) else None,
     }
 
 

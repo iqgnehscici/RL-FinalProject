@@ -67,10 +67,13 @@ def generate(build):
                                f"{row['latency_ms_median']:.2f} {END}")
         section += [r"\bottomrule\end{tabular}\end{center}"]
         for names, row in final["primary_comparisons"].items():
-            lo, hi = row["relative_reduction_ci95"]
             label = names.replace("_", r"\_")
-            section.append(f"{label} 的 MSE 降幅为 {100 * row['relative_reduction']:.2f}\\%，"
-                           f"95\\% 区间为 [{100 * lo:.2f}, {100 * hi:.2f}]\\%。")
+            if row["relative_reduction_ci95"] is None:
+                section.append(f"{label} 的绝对 MSE 差为 {row['mse_reduction']:.3g}。")
+            else:
+                lo, hi = row["relative_reduction_ci95"]
+                section.append(f"{label} 的 MSE 降幅为 {100 * row['relative_reduction']:.2f}\\%，"
+                               f"95\\% 区间为 [{100 * lo:.2f}, {100 * hi:.2f}]\\%。")
         abstract = (f"冻结测试纳入 {final['participants']} 人，自适应方案和大网的整图 PSNR 分别为 "
                     f"{metrics[adaptive]['psnr']:.2f} 与 {metrics['large']['psnr']:.2f} dB。")
         (build / "results.tex").write_text(abstract + "\n", encoding="utf-8")

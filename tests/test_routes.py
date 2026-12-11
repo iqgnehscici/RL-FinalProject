@@ -51,6 +51,12 @@ class RouteTests(unittest.TestCase):
         difference = compare(np.array([1, 1, 1, 3]), np.zeros(4), np.array([0, 0, 0, 1]))
         self.assertEqual(difference["mse_reduction"], 2)
 
+    def test_perfect_baseline_has_undefined_relative_improvement(self):
+        result = compare(np.zeros(2), np.zeros(2), np.arange(2))
+        self.assertEqual(result["mse_reduction"], 0)
+        self.assertIsNone(result["relative_reduction"])
+        self.assertIsNone(result["relative_reduction_ci95"])
+
     def test_fixed_order_is_selected_from_training_subjects(self):
         rng = np.random.default_rng(2026)
         training = np.ones((48, 256))
