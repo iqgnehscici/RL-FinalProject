@@ -1,0 +1,27 @@
+{
+  "patches": 500,
+  "routes": 10000,
+  "unconstrained_oracle_mse": 0.00020486890571191907,
+  "by_budget": [
+    {
+      "budget": 4.5,
+      "hard_budget_oracle_mse": 0.0002070553891826421,
+      "mean_budget_mse_lower_bound": 0.00020653956493564844
+    },
+    {
+      "budget": 6.0,
+      "hard_budget_oracle_mse": 0.00020517715893220156,
+      "mean_budget_mse_lower_bound": 0.00020492863093896056
+    },
+    {
+      "budget": 8.0,
+      "hard_budget_oracle_mse": 0.00020488695008680224,
+      "mean_budget_mse_lower_bound": 0.00020486891308246413
+    },
+    {
+      "budget": 10.0,
+      "hard_budget_oracle_mse": 0.0002048691821983084,
+      "mean_budget_mse_lower_bound": 0.00020486891308246413
+    }
+  ]
+}
