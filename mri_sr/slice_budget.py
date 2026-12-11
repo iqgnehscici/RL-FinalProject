@@ -111,6 +111,15 @@ def metrics(validation, result, budget):
     }
 
 
+def gradient_policy(data, threshold):
+    def predict(rows, step, remaining):
+        score = np.full((len(rows), len(data.cost)), -np.inf)
+        score[:, 0] = 0
+        score[:, 1] = data.features[rows, step, 2] - threshold
+        return score
+    return predict
+
+
 def fit_baselines(train, valid, budgets):
     x = train.features[train.active]
     response = train.errors[train.active, :1] - train.errors[train.active]
@@ -130,18 +139,10 @@ def fit_baselines(train, valid, budgets):
     prices = np.r_[0, np.geomspace(1e-8, 1e-3, 42)]
     results = []
     for budget in budgets:
-        def threshold_policy(data, threshold):
-            def predict(rows, step, remaining):
-                score = np.full((len(rows), len(data.cost)), -np.inf)
-                score[:, 0] = 0
-                score[:, 1] = data.features[rows, step, 2] - threshold
-                return score
-            return predict
-
         minimum = lambda result: subject_mean(result[0], train.subject)
-        threshold = min(threshold_grid, key=lambda t: minimum(replay(train, budget, threshold_policy(train, t))))
+        threshold = min(threshold_grid, key=lambda t: minimum(replay(train, budget, gradient_policy(train, t))))
         row = {"budget": budget, "lq_gradient": {
-            **metrics(valid, replay(valid, budget, threshold_policy(valid, threshold)), budget),
+            **metrics(valid, replay(valid, budget, gradient_policy(valid, threshold)), budget),
             "threshold": float(threshold),
         }}
         for name, (learning, held_out) in gain_predictions.items():
