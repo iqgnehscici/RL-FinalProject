@@ -68,3 +68,30 @@ def routing_patches(root, split, per_subject, seed):
                     break
         if count < per_subject:
             raise ValueError(f"Only {count} foreground patches available for {subject}")
+
+
+def routing_slice_patches(root, split, slices_per_subject, seed):
+    root = Path(root)
+    rows = json.loads((root / "participants.json").read_text(encoding="utf-8"))
+    ids = json.loads((root / "splits.json").read_text(encoding="utf-8"))[split]
+    index = {row["subject"]: row for row in rows}
+    for subject in ids:
+        row = index[subject]
+        volume = np.load(root / row["path"], mmap_mode="r")
+        rng = np.random.default_rng([seed, subject])
+        selected = []
+        for slice_id in rng.permutation(volume.shape[1]):
+            active = []
+            for patch_id, (y, x) in enumerate(POSITIONS):
+                hq, lq = volume[:, slice_id, y:y + PATCH_SIZE, x:x + PATCH_SIZE]
+                if foreground(lq):
+                    k = np.float32(row["k"])
+                    active.append((lq[None].copy(), (hq / k)[None], k, (subject, slice_id, patch_id)))
+            if active:
+                selected.append(active)
+            if len(selected) == slices_per_subject:
+                break
+        if len(selected) != slices_per_subject:
+            raise ValueError(f"Only {len(selected)} nonempty slices for participant {subject}")
+        for patches in sorted(selected, key=lambda group: group[0][3][1]):
+            yield from patches
