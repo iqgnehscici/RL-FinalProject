@@ -34,25 +34,33 @@ def plot_budget(result, output):
     plt.close(fig)
 
 
-def plot_learning(rows, output):
+def plot_learning(rows, output, show_dual=False):
     prices = sorted({float(row["price"]) for row in rows})
-    fig, axes = plt.subplots(len(prices), 2, figsize=(10, 3.5 * len(prices)),
+    columns = 3 if show_dual else 2
+    fig, axes = plt.subplots(len(prices), columns, figsize=(5 * columns, 3.5 * len(prices)),
                              squeeze=False, layout="constrained")
-    for (quality, spending), price in zip(axes, prices):
+    for panels, price in zip(axes, prices):
+        quality, spending = panels[:2]
         group = [row for row in rows if float(row["price"]) == price]
         for seed in sorted({row["seed"] for row in group}):
-            history = [row for row in group if row["seed"] == seed]
+            history = sorted((row for row in group if row["seed"] == seed),
+                             key=lambda row: int(row["update"]))
             step = [int(row["update"]) for row in history]
             line = quality.plot(step, [-100 * float(row["relative_reduction"]) for row in history],
                                 lw=1, label=seed)[0]
             spending.plot(step, [float(row["validation_cost"]) for row in history],
                           color=line.get_color(), lw=1)
+            if show_dual:
+                panels[2].plot(step, [float(row["dual"]) for row in history],
+                               color=line.get_color(), lw=1)
         quality.axhline(0, color="black", ls="--", lw=1)
         quality.axhline(0.5, color="gray", ls=":", lw=1)
         spending.axhline(5, color="black", ls="--", lw=1)
         quality.set(ylabel="Validation MSE above fixed (%)", title=f"Communication price {price:g}")
         spending.set(ylabel="Mean validation cost", title=f"Communication price {price:g}")
-        for ax in (quality, spending):
+        if show_dual:
+            panels[2].set(ylabel="Dual variable λ", title=f"Communication price {price:g}")
+        for ax in panels:
             ax.set_xlabel("Updates")
             ax.grid(alpha=0.2)
     axes[0, 0].legend(ncol=min(5, len(np.unique([row["seed"] for row in rows]))), fontsize=8)
@@ -63,7 +71,13 @@ def plot_learning(rows, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--learning", type=Path, help="Plot this learning CSV with the dual variable.")
     args = parser.parse_args()
+    if args.learning is not None:
+        with args.learning.open(encoding="utf-8", newline="") as stream:
+            plot_learning(list(csv.DictReader(stream)), args.results / f"{args.learning.stem}.png",
+                          show_dual=True)
+        return
     with (args.results / "upgrade_budget.json").open(encoding="utf-8") as stream:
         plot_budget(json.load(stream), args.results / "upgrade_quality_cost.png")
     learning = args.results / "dqn_c0_learning.csv"
