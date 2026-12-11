@@ -1,0 +1,70 @@
+{
+  "best_single": "AAAA",
+  "best_fixed": "DCAB",
+  "best_prefix_for_last_step": "DCA",
+  "candidates": [
+    "DCAB",
+    "CDAB",
+    "ADAB",
+    "DDAB",
+    "ACAB",
+    "CCAB",
+    "BDAB",
+    "BCAB",
+    "DAAB",
+    "DCAD",
+    "ACAD",
+    "CAAB"
+  ],
+  "fixed_vs_single": {
+    "subjects": 12,
+    "baseline_mse": 0.0002234434796264395,
+    "candidate_mse": 0.00021697494958061725,
+    "mse_reduction": 6.468527772085508e-06,
+    "mse_reduction_ci95": [
+      4.7840062961768124e-06,
+      8.218103744184191e-06
+    ],
+    "relative_reduction": 0.028949279338121414,
+    "relative_reduction_ci95": [
+      0.023808485129848123,
+      0.03480962878093123
+    ]
+  },
+  "adaptive_vs_fixed": {
+    "subjects": 12,
+    "baseline_mse": 0.00021697494958061725,
+    "candidate_mse": 0.00021631251729559153,
+    "mse_reduction": 6.624292723245162e-07,
+    "mse_reduction_ci95": [
+      4.4166696184788633e-07,
+      9.383277756569441e-07
+    ],
+    "relative_reduction": 0.003053021850064397,
+    "relative_reduction_ci95": [
+      0.001931677618995309,
+      0.004560528893489389
+    ]
+  },
+  "oracle_all_vs_last": {
+    "subjects": 12,
+    "baseline_mse": 0.00021491559164132923,
+    "candidate_mse": 0.00021109309454914182,
+    "mse_reduction": 3.8225175558181945e-06,
+    "mse_reduction_ci95": [
+      2.5559407561104306e-06,
+      5.145344005086371e-06
+    ],
+    "relative_reduction": 0.017786134034395218,
+    "relative_reduction_ci95": [
+      0.016014198819175363,
+      0.019633270567283034
+    ]
+  },
+  "pass": {
+    "relay": true,
+    "adaptation": true,
+    "multistep": true
+  },
+  "decision": "main"
+}
