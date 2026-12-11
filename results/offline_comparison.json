@@ -1,0 +1,602 @@
+[
+  {
+    "price": 0.0,
+    "seed": 2026,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022934931621421129,
+      "candidate_mse": 0.00021744648984167725,
+      "mse_reduction": 1.1902803635166492e-05,
+      "mse_reduction_ci95": [
+        7.313700871236506e-06,
+        1.6533594134671148e-05
+      ],
+      "relative_reduction": 0.05189814418554306,
+      "relative_reduction_ci95": [
+        0.04367082165554166,
+        0.05897445939481258
+      ]
+    }
+  },
+  {
+    "price": 0.0,
+    "seed": 2027,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022722291760146618,
+      "candidate_mse": 0.00021710780856665224,
+      "mse_reduction": 1.0115077202499378e-05,
+      "mse_reduction_ci95": [
+        6.3094006577557595e-06,
+        1.4316304236672294e-05
+      ],
+      "relative_reduction": 0.044516097754240036,
+      "relative_reduction_ci95": [
+        0.038844296056777236,
+        0.04864582251757383
+      ]
+    }
+  },
+  {
+    "price": 0.0,
+    "seed": 2028,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022576072660740465,
+      "candidate_mse": 0.00021705578546971083,
+      "mse_reduction": 8.704914762347471e-06,
+      "mse_reduction_ci95": [
+        5.157964517366054e-06,
+        1.265104565391084e-05
+      ],
+      "relative_reduction": 0.03855814412236214,
+      "relative_reduction_ci95": [
+        0.029859773674979807,
+        0.04538742927834392
+      ]
+    }
+  },
+  {
+    "price": 0.0,
+    "seed": 2029,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022455518774222583,
+      "candidate_mse": 0.0002171728847315535,
+      "mse_reduction": 7.382304829661734e-06,
+      "mse_reduction_ci95": [
+        4.599108979164157e-06,
+        1.0258930501549912e-05
+      ],
+      "relative_reduction": 0.03287523612380028,
+      "relative_reduction_ci95": [
+        0.02678572405129671,
+        0.03804742777720094
+      ]
+    }
+  },
+  {
+    "price": 0.0,
+    "seed": 2030,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022951002756599337,
+      "candidate_mse": 0.00021708292479161173,
+      "mse_reduction": 1.2427102774381638e-05,
+      "mse_reduction_ci95": [
+        7.767529518787342e-06,
+        1.7373580158164258e-05
+      ],
+      "relative_reduction": 0.05414623022079468,
+      "relative_reduction_ci95": [
+        0.04788108002394438,
+        0.05803775265812874
+      ]
+    }
+  },
+  {
+    "price": 0.1,
+    "seed": 2026,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022638025984633714,
+      "candidate_mse": 0.00021744648984167725,
+      "mse_reduction": 8.933765457186382e-06,
+      "mse_reduction_ci95": [
+        5.443521376946592e-06,
+        1.2629897742044703e-05
+      ],
+      "relative_reduction": 0.03946353495121002,
+      "relative_reduction_ci95": [
+        0.03288312405347824,
+        0.04431382669135928
+      ]
+    }
+  },
+  {
+    "price": 0.1,
+    "seed": 2027,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022729254851583391,
+      "candidate_mse": 0.00021710780856665224,
+      "mse_reduction": 1.0184739039686974e-05,
+      "mse_reduction_ci95": [
+        6.608626347315294e-06,
+        1.3988930709274425e-05
+      ],
+      "relative_reduction": 0.04480894282460213,
+      "relative_reduction_ci95": [
+        0.04052233286201954,
+        0.048267558310180904
+      ]
+    }
+  },
+  {
+    "price": 0.1,
+    "seed": 2028,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.000226827003643848,
+      "candidate_mse": 0.00021705578546971083,
+      "mse_reduction": 9.77121544565307e-06,
+      "mse_reduction_ci95": [
+        5.5702809277136115e-06,
+        1.424964355010161e-05
+      ],
+      "relative_reduction": 0.04307783022522926,
+      "relative_reduction_ci95": [
+        0.03399791922420263,
+        0.05063993819057941
+      ]
+    }
+  },
+  {
+    "price": 0.1,
+    "seed": 2029,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022588470892515033,
+      "candidate_mse": 0.0002171728847315535,
+      "mse_reduction": 8.711801456229296e-06,
+      "mse_reduction_ci95": [
+        5.623105710128584e-06,
+        1.1815046491392419e-05
+      ],
+      "relative_reduction": 0.03856746852397919,
+      "relative_reduction_ci95": [
+        0.03268578415736556,
+        0.04354442721232772
+      ]
+    }
+  },
+  {
+    "price": 0.1,
+    "seed": 2030,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.0002294384321430698,
+      "candidate_mse": 0.00021708292479161173,
+      "mse_reduction": 1.23555209938786e-05,
+      "mse_reduction_ci95": [
+        7.712003412052582e-06,
+        1.734848933665489e-05
+      ],
+      "relative_reduction": 0.053851138800382614,
+      "relative_reduction_ci95": [
+        0.04731843899935484,
+        0.058409855142235755
+      ]
+    }
+  },
+  {
+    "price": 0.25,
+    "seed": 2026,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022608776635024697,
+      "candidate_mse": 0.00021744648984167725,
+      "mse_reduction": 8.641279237053823e-06,
+      "mse_reduction_ci95": [
+        5.230577778547741e-06,
+        1.221160255227005e-05
+      ],
+      "relative_reduction": 0.038220904767513275,
+      "relative_reduction_ci95": [
+        0.031530070956796406,
+        0.04387722415849567
+      ]
+    }
+  },
+  {
+    "price": 0.25,
+    "seed": 2027,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022705514857079834,
+      "candidate_mse": 0.00021710780856665224,
+      "mse_reduction": 9.947315447789151e-06,
+      "mse_reduction_ci95": [
+        6.465378874054295e-06,
+        1.3712772238250178e-05
+      ],
+      "relative_reduction": 0.043810129165649414,
+      "relative_reduction_ci95": [
+        0.0401632284745574,
+        0.0465472687035799
+      ]
+    }
+  },
+  {
+    "price": 0.25,
+    "seed": 2028,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022707507014274597,
+      "candidate_mse": 0.00021705578546971083,
+      "mse_reduction": 1.0019276487582829e-05,
+      "mse_reduction_ci95": [
+        6.154326501928153e-06,
+        1.4095785422796323e-05
+      ],
+      "relative_reduction": 0.04412319138646126,
+      "relative_reduction_ci95": [
+        0.03671700656414032,
+        0.05144203742966055
+      ]
+    }
+  },
+  {
+    "price": 0.25,
+    "seed": 2029,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022638913651462644,
+      "candidate_mse": 0.0002171728847315535,
+      "mse_reduction": 9.216270882461686e-06,
+      "mse_reduction_ci95": [
+        5.9954521248073435e-06,
+        1.2459035065148781e-05
+      ],
+      "relative_reduction": 0.04070986434817314,
+      "relative_reduction_ci95": [
+        0.03532796809449792,
+        0.045647431164979935
+      ]
+    }
+  },
+  {
+    "price": 0.25,
+    "seed": 2030,
+    "fixed": "DCAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022976362379267812,
+      "candidate_mse": 0.00021708292479161173,
+      "mse_reduction": 1.2680701729550492e-05,
+      "mse_reduction_ci95": [
+        7.606600195231295e-06,
+        1.8235640573038834e-05
+      ],
+      "relative_reduction": 0.055190205574035645,
+      "relative_reduction_ci95": [
+        0.04695700351148844,
+        0.06045425571501255
+      ]
+    }
+  },
+  {
+    "price": 0.5,
+    "seed": 2026,
+    "fixed": "DDAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022550135327037424,
+      "candidate_mse": 0.0002171927917515859,
+      "mse_reduction": 8.30856788525125e-06,
+      "mse_reduction_ci95": [
+        4.774972944687761e-06,
+        1.219959913214552e-05
+      ],
+      "relative_reduction": 0.03684486821293831,
+      "relative_reduction_ci95": [
+        0.028930665692314506,
+        0.04282186478376389
+      ]
+    }
+  },
+  {
+    "price": 0.5,
+    "seed": 2027,
+    "fixed": "DDAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022649328457191586,
+      "candidate_mse": 0.00021703221136704087,
+      "mse_reduction": 9.461081390327308e-06,
+      "mse_reduction_ci95": [
+        6.3208524807123466e-06,
+        1.2865016287832987e-05
+      ],
+      "relative_reduction": 0.041772015392780304,
+      "relative_reduction_ci95": [
+        0.03668600125238299,
+        0.046739760879427196
+      ]
+    }
+  },
+  {
+    "price": 0.5,
+    "seed": 2028,
+    "fixed": "DDAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022569762950297445,
+      "candidate_mse": 0.00021783012198284268,
+      "mse_reduction": 7.867510248615872e-06,
+      "mse_reduction_ci95": [
+        4.948346781930013e-06,
+        1.1144747554681088e-05
+      ],
+      "relative_reduction": 0.03485862910747528,
+      "relative_reduction_ci95": [
+        0.028171966969966888,
+        0.04136037919670343
+      ]
+    }
+  },
+  {
+    "price": 0.5,
+    "seed": 2029,
+    "fixed": "DDAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.0002244883362436667,
+      "candidate_mse": 0.00021713483147323132,
+      "mse_reduction": 7.353515229624463e-06,
+      "mse_reduction_ci95": [
+        4.7169855520223795e-06,
+        1.0041824612017081e-05
+      ],
+      "relative_reduction": 0.032756779342889786,
+      "relative_reduction_ci95": [
+        0.02843400160782039,
+        0.037192474026232956
+      ]
+    }
+  },
+  {
+    "price": 0.5,
+    "seed": 2030,
+    "fixed": "DDAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.0002281401539221406,
+      "candidate_mse": 0.00021752591419499367,
+      "mse_reduction": 1.0614251550578047e-05,
+      "mse_reduction_ci95": [
+        6.220697400749486e-06,
+        1.533961394670768e-05
+      ],
+      "relative_reduction": 0.04652513563632965,
+      "relative_reduction_ci95": [
+        0.03876299327239394,
+        0.05118430377915502
+      ]
+    }
+  },
+  {
+    "price": 1.0,
+    "seed": 2026,
+    "fixed": "AAAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.0002221621834905818,
+      "candidate_mse": 0.00021951389499008656,
+      "mse_reduction": 2.6482932753424393e-06,
+      "mse_reduction_ci95": [
+        8.563925689486496e-07,
+        4.690030164056224e-06
+      ],
+      "relative_reduction": 0.01192054059356451,
+      "relative_reduction_ci95": [
+        0.004473338590469212,
+        0.018857048219069833
+      ]
+    }
+  },
+  {
+    "price": 1.0,
+    "seed": 2027,
+    "fixed": "AAAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022632291074842215,
+      "candidate_mse": 0.00021959772857371718,
+      "mse_reduction": 6.725203547830461e-06,
+      "mse_reduction_ci95": [
+        4.359914373708307e-06,
+        9.317485591964214e-06
+      ],
+      "relative_reduction": 0.029715079814195633,
+      "relative_reduction_ci95": [
+        0.024703955044969916,
+        0.03440469345077872
+      ]
+    }
+  },
+  {
+    "price": 1.0,
+    "seed": 2028,
+    "fixed": "AAAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.0002282623463543132,
+      "candidate_mse": 0.00022027718659956008,
+      "mse_reduction": 7.985176125657745e-06,
+      "mse_reduction_ci95": [
+        4.8985850526150895e-06,
+        1.1318814927108175e-05
+      ],
+      "relative_reduction": 0.03498245030641556,
+      "relative_reduction_ci95": [
+        0.02966979593038559,
+        0.039751405548304315
+      ]
+    }
+  },
+  {
+    "price": 1.0,
+    "seed": 2029,
+    "fixed": "AAAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022681061818730086,
+      "candidate_mse": 0.00021957006538286805,
+      "mse_reduction": 7.240549166454002e-06,
+      "mse_reduction_ci95": [
+        4.687881175868824e-06,
+        9.898283087750314e-06
+      ],
+      "relative_reduction": 0.0319233238697052,
+      "relative_reduction_ci95": [
+        0.02753779822960496,
+        0.03637063493952155
+      ]
+    }
+  },
+  {
+    "price": 1.0,
+    "seed": 2030,
+    "fixed": "AAAB",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022769001952838153,
+      "candidate_mse": 0.00021876482060179114,
+      "mse_reduction": 8.925179827201646e-06,
+      "mse_reduction_ci95": [
+        4.781877123605227e-06,
+        1.3418335765891242e-05
+      ],
+      "relative_reduction": 0.03919881954789162,
+      "relative_reduction_ci95": [
+        0.030055346572771667,
+        0.04471643269062042
+      ]
+    }
+  },
+  {
+    "price": 2.0,
+    "seed": 2026,
+    "fixed": "AAAA",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00023416192561853677,
+      "candidate_mse": 0.00022424384951591492,
+      "mse_reduction": 9.918104296957608e-06,
+      "mse_reduction_ci95": [
+        7.187497703853296e-06,
+        1.2788139883923574e-05
+      ],
+      "relative_reduction": 0.042355749756097794,
+      "relative_reduction_ci95": [
+        0.03486621892079711,
+        0.05222638864070177
+      ]
+    }
+  },
+  {
+    "price": 2.0,
+    "seed": 2027,
+    "fixed": "AAAA",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022850184177514166,
+      "candidate_mse": 0.00022791822266299278,
+      "mse_reduction": 5.836100172018632e-07,
+      "mse_reduction_ci95": [
+        -4.101270313583427e-07,
+        1.5242054814734728e-06
+      ],
+      "relative_reduction": 0.002554071368649602,
+      "relative_reduction_ci95": [
+        -0.0017398335970938204,
+        0.006892020662780851
+      ]
+    }
+  },
+  {
+    "price": 2.0,
+    "seed": 2028,
+    "fixed": "AAAA",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022956270549912006,
+      "candidate_mse": 0.00022985054238233715,
+      "mse_reduction": -2.8786476491404756e-07,
+      "mse_reduction_ci95": [
+        -1.1289156645943876e-06,
+        5.6568953112901e-07
+      ],
+      "relative_reduction": -0.0012539700837805867,
+      "relative_reduction_ci95": [
+        -0.005546840454917401,
+        0.0022742811008356497
+      ]
+    }
+  },
+  {
+    "price": 2.0,
+    "seed": 2029,
+    "fixed": "AAAA",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00022474396973848343,
+      "candidate_mse": 0.00022486406669486314,
+      "mse_reduction": -1.2012606021016836e-07,
+      "mse_reduction_ci95": [
+        -1.082231065652195e-06,
+        8.949384024958815e-07
+      ],
+      "relative_reduction": -0.0005345017998479307,
+      "relative_reduction_ci95": [
+        -0.005814277403987944,
+        0.00361372631159611
+      ]
+    }
+  },
+  {
+    "price": 2.0,
+    "seed": 2030,
+    "fixed": "AAAA",
+    "dqn_minus_linucb": {
+      "subjects": 12,
+      "baseline_mse": 0.00023560550471302122,
+      "candidate_mse": 0.00022403836192097515,
+      "mse_reduction": 1.156715279648779e-05,
+      "mse_reduction_ci95": [
+        8.103825962280098e-06,
+        1.531797238385479e-05
+      ],
+      "relative_reduction": 0.04909542575478554,
+      "relative_reduction_ci95": [
+        0.04091963246464729,
+        0.0587390098720789
+      ]
+    }
+  }
+]
