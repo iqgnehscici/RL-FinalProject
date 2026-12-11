@@ -83,6 +83,11 @@ export function content(results) {
       ["自适应策略", metrics[label].psnr.toFixed(2) + " dB"],
       ["大模型", metrics.large.psnr.toFixed(2) + " dB"],
     ], source: "results/final_summary.json" });
+    if (results.examples) {
+      slides.push({ title: "重建样例与误差极端", subtitle: "按自适应融合相对 LQ 的 MSE 改善选择",
+        image: results.examples, foot: "每行依次为 LQ、自适应融合、大模型、HQ。",
+        source: "冻结测试生成的 reconstruction_examples.png" });
+    }
   }
   slides.push(
     { title: "并行度取决于任务粒度", entries: [

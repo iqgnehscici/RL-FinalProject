@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { content } from "./content.mjs";
 
-const [tool, skill, python, output] = process.argv.slice(2);
+const [tool, skill, python, output, examples] = process.argv.slice(2);
 if (!tool || !skill || !python || !output) {
   throw new Error("Pass Artifact Tool, presentation skill, Python and output filename.");
 }
@@ -20,6 +20,7 @@ const resultPaths = {
   final: "final_summary.json",
 };
 const results = {};
+if (examples) results.examples = path.resolve(examples);
 try {
   await fs.access(path.join(root, "results", "offline_validation.csv"));
   results.offline = true;
@@ -68,7 +69,8 @@ for (const page of data) {
     fillLayoutSlot(slide, heading, page.title);
     if (page.subtitle) fillLayoutSlot(slide, subtitle, page.subtitle);
     if (page.image) {
-      const bytes = await fs.readFile(path.join(root, "results", page.image));
+      const filename = path.isAbsolute(page.image) ? page.image : path.join(root, "results", page.image);
+      const bytes = await fs.readFile(filename);
       slide.images.add({
         blob: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
         contentType: "image/png", alt: page.title, fit: "contain", position: p(64, 198, 1152, 370),

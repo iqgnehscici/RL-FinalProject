@@ -69,3 +69,5 @@ python report/build_report.py --output report/研究报告.pdf
 ```
 
 相关性热图由 `python -m mri_sr.correlations --cache <验证路线缓存> --output results` 生成。报告需 XeLaTeX、CTeX 和 Fandol。演示源位于 `slides/`，使用 Artifact Tool 构建，读取与报告相同的保存结果。
+
+包含重建样例的版本使用最终作业生成的 `logs/final/reconstruction_examples.png`。报告构建时传入 `--examples logs/final/reconstruction_examples.png`。幻灯片脚本的位置参数依次为 Artifact Tool 包目录、演示技能目录、校验 Python、输出文件，以及可选的样例图路径。

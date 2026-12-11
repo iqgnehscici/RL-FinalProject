@@ -20,7 +20,7 @@ def read(name):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def generate(build):
+def generate(build, examples):
     section = [r"\section{MRI 实验}"]
     training, gate, retry, final = (
         read(name) for name in ("training_summary.json", "gate.json", "gate_retry.json", "final_summary.json")
@@ -110,6 +110,30 @@ def generate(build):
                 lo, hi = row["relative_reduction_ci95"]
                 section.append(f"{label} 的 MSE 降幅为 {100 * row['relative_reduction']:.2f}\\%，"
                                f"95\\% 区间为 [{100 * lo:.2f}, {100 * hi:.2f}]\\%。")
+        shared = final["joint_failures"]
+        if shared:
+            section += [
+                r"\subsection{共同错误与失效}",
+                f"在 {shared['foreground_patches']:,} 个前景块中，小模型同时落在各自误差最高一成的比例为 "
+                f"{100 * shared['all_small_top_decile']:.2f}\\%。",
+            ]
+            if shared["large_top_decile_given_joint"] is not None:
+                section.append(
+                    f"这些共同失败块中，大模型也落入其最高误差一成的比例为 "
+                    f"{100 * shared['large_top_decile_given_joint']:.2f}\\%。"
+                )
+        if "adaptive_fusion_down_1" in metrics:
+            section.append(
+                f"随机禁用一或两个小网时，平均 PSNR 为 "
+                f"{metrics['adaptive_fusion_down_1']['psnr']:.2f}、"
+                f"{metrics['adaptive_fusion_down_2']['psnr']:.2f} dB。"
+            )
+        if examples:
+            section += [
+                r"\subsection{重建图像}",
+                r"\begin{center}\includegraphics[width=.86\linewidth]{reconstruction_examples.png}\end{center}",
+                "各行依次为自适应方案相对 LQ 的最低、典型及最高 MSE 改善，按同一强度尺度显示。",
+            ]
         abstract = (f"冻结测试纳入 {final['participants']} 人，自适应方案和大网的整图 PSNR 分别为 "
                     f"{metrics[adaptive]['psnr']:.2f} 与 {metrics['large']['psnr']:.2f} dB。")
         (build / "results.tex").write_text(abstract + "\n", encoding="utf-8")
@@ -120,10 +144,13 @@ def generate(build):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--examples", type=Path)
     args = parser.parse_args()
     build = REPORT / "build"
     build.mkdir(exist_ok=True)
-    generate(build)
+    if args.examples:
+        shutil.copyfile(args.examples, build / "reconstruction_examples.png")
+    generate(build, args.examples is not None)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     command = ["xelatex", "-interaction=nonstopmode", "-halt-on-error", "-output-directory", str(build)]
     # Relative default TeX search paths are retained by the trailing empty entry.
