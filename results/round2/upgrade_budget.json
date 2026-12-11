@@ -1,0 +1,1825 @@
+{
+  "methods": [
+    "regression",
+    "large",
+    "fixed",
+    "fixed_fusion"
+  ],
+  "relative_noninferiority_margin": 0.01,
+  "validation_patches": 768,
+  "validation_subjects": 12,
+  "regression_mse": 0.0001779036872792498,
+  "large_mse": 0.00016007713129321624,
+  "modes": {
+    "direct": {
+      "costs": [
+        1.0,
+        10.204186054042756,
+        4.64945146176277,
+        5.524473946457722
+      ],
+      "budgets": [
+        {
+          "budget": 1.5,
+          "oracle_mse_lower_bound": 0.00017412656689489662,
+          "oracle": {
+            "cost": 1.491369307572595,
+            "counts": [
+              727,
+              41,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017417553610836004,
+              "mse_reduction": 3.7281511708897597e-06,
+              "mse_reduction_ci95": [
+                1.5256521711156288e-06,
+                6.0695872832639e-06
+              ],
+              "relative_reduction": 0.02095600843302252,
+              "relative_reduction_ci95": [
+                0.012039223772485867,
+                0.02666470196614938
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017417553610836004,
+              "mse_reduction": -1.4098404815143795e-05,
+              "mse_reduction_ci95": [
+                -1.6519373946740264e-05,
+                -1.1754655445302594e-05
+              ],
+              "relative_reduction": -0.08807257289812051,
+              "relative_reduction_ci95": [
+                -0.11725627455139769,
+                -0.06641374416090345
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 1.491369307572595,
+            "counts": [
+              727,
+              41,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.0001754489924946275,
+              "mse_reduction": 2.4546947846223097e-06,
+              "mse_reduction_ci95": [
+                7.252767962503034e-07,
+                4.334101239085915e-06
+              ],
+              "relative_reduction": 0.013797885935715615,
+              "relative_reduction_ci95": [
+                0.005498257380581682,
+                0.019835279690169842
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.0001754489924946275,
+              "mse_reduction": -1.5371861201411246e-05,
+              "mse_reduction_ci95": [
+                -1.8378921934865865e-05,
+                -1.2542827997889342e-05
+              ],
+              "relative_reduction": -0.09602784031189517,
+              "relative_reduction_ci95": [
+                -0.12644963071342935,
+                -0.07473239661296044
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 1.491369307572595,
+            "counts": [
+              727,
+              41,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017552122329433928,
+              "mse_reduction": 2.3824639849105247e-06,
+              "mse_reduction_ci95": [
+                7.429324758353081e-07,
+                4.195318979327567e-06
+              ],
+              "relative_reduction": 0.013391875240735434,
+              "relative_reduction_ci95": [
+                0.005699697818007477,
+                0.01956481484167634
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017552122329433928,
+              "mse_reduction": -1.544409200112303e-05,
+              "mse_reduction_ci95": [
+                -1.8321545372579348e-05,
+                -1.2618230855535965e-05
+              ],
+              "relative_reduction": -0.09647906528780678,
+              "relative_reduction_ci95": [
+                -0.12552047050317344,
+                -0.07621956813434905
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 1.491369307572595,
+            "counts": [
+              727,
+              41,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017552122329433928,
+              "mse_reduction": 2.3824639849105247e-06,
+              "mse_reduction_ci95": [
+                7.429324758353081e-07,
+                4.195318979327567e-06
+              ],
+              "relative_reduction": 0.013391875240735434,
+              "relative_reduction_ci95": [
+                0.005699697818007477,
+                0.01956481484167634
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017552122329433928,
+              "mse_reduction": -1.544409200112303e-05,
+              "mse_reduction_ci95": [
+                -1.8321545372579348e-05,
+                -1.2618230855535965e-05
+              ],
+              "relative_reduction": -0.09647906528780678,
+              "relative_reduction_ci95": [
+                -0.12552047050317344,
+                -0.07621956813434905
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00017552122329433928,
+            "candidate_mse": 0.0001754489924946275,
+            "mse_reduction": 7.223079971178474e-08,
+            "mse_reduction_ci95": [
+              -3.1908016732510686e-07,
+              4.6984928303572815e-07
+            ],
+            "relative_reduction": 0.00041152174281885973,
+            "relative_reduction_ci95": [
+              -0.002028754060694942,
+              0.0024191899336527198
+            ]
+          }
+        },
+        {
+          "budget": 2,
+          "oracle_mse_lower_bound": 0.00017174856696073048,
+          "oracle": {
+            "cost": 1.9947232324030584,
+            "counts": [
+              685,
+              83,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.0001717701415735462,
+              "mse_reduction": 6.1335457057036065e-06,
+              "mse_reduction_ci95": [
+                2.959165624597896e-06,
+                9.458571397876388e-06
+              ],
+              "relative_reduction": 0.03447677672962435,
+              "relative_reduction_ci95": [
+                0.023395985185527088,
+                0.04198833508129603
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.0001717701415735462,
+              "mse_reduction": -1.1693010280329949e-05,
+              "mse_reduction_ci95": [
+                -1.3234888305350505e-05,
+                -1.0218618498925027e-05
+              ],
+              "relative_reduction": -0.07304610087565629,
+              "relative_reduction_ci95": [
+                -0.10309374626430216,
+                -0.05277238142699595
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 1.9947232324030582,
+            "counts": [
+              685,
+              83,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.0001734826742243456,
+              "mse_reduction": 4.421013054904203e-06,
+              "mse_reduction_ci95": [
+                1.71020949958726e-06,
+                7.345202374627509e-06
+              ],
+              "relative_reduction": 0.024850598222647735,
+              "relative_reduction_ci95": [
+                0.01307635866552094,
+                0.03383139914518252
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.0001734826742243456,
+              "mse_reduction": -1.3405542931129352e-05,
+              "mse_reduction_ci95": [
+                -1.5057107264571101e-05,
+                -1.16704643546998e-05
+              ],
+              "relative_reduction": -0.08374427266924325,
+              "relative_reduction_ci95": [
+                -0.11466600519791188,
+                -0.06452471995760964
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 1.9947232324030582,
+            "counts": [
+              685,
+              83,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017384694611285076,
+              "mse_reduction": 4.056741166399054e-06,
+              "mse_reduction_ci95": [
+                1.4132180297110608e-06,
+                6.89763101225556e-06
+              ],
+              "relative_reduction": 0.022803019029230775,
+              "relative_reduction_ci95": [
+                0.01110102346675113,
+                0.03225408079536544
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017384694611285076,
+              "mse_reduction": -1.37698148196345e-05,
+              "mse_reduction_ci95": [
+                -1.571243556831211e-05,
+                -1.1781264156181712e-05
+              ],
+              "relative_reduction": -0.08601987497147282,
+              "relative_reduction_ci95": [
+                -0.1169250958444841,
+                -0.06674043475707524
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 1.9947232324030582,
+            "counts": [
+              685,
+              83,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017384694611285076,
+              "mse_reduction": 4.056741166399054e-06,
+              "mse_reduction_ci95": [
+                1.4132180297110608e-06,
+                6.89763101225556e-06
+              ],
+              "relative_reduction": 0.022803019029230775,
+              "relative_reduction_ci95": [
+                0.01110102346675113,
+                0.03225408079536544
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017384694611285076,
+              "mse_reduction": -1.37698148196345e-05,
+              "mse_reduction_ci95": [
+                -1.571243556831211e-05,
+                -1.1781264156181712e-05
+              ],
+              "relative_reduction": -0.08601987497147282,
+              "relative_reduction_ci95": [
+                -0.1169250958444841,
+                -0.06674043475707524
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00017384694611285076,
+            "candidate_mse": 0.0001734826742243456,
+            "mse_reduction": 3.642718885051484e-07,
+            "mse_reduction_ci95": [
+              -9.318634989578338e-08,
+              8.016408699518249e-07
+            ],
+            "relative_reduction": 0.002095359721008188,
+            "relative_reduction_ci95": [
+              -0.0005731051362573153,
+              0.004191879562591202
+            ]
+          }
+        },
+        {
+          "budget": 3,
+          "oracle_mse_lower_bound": 0.00016822920128943693,
+          "oracle": {
+            "cost": 2.9894464648061163,
+            "counts": [
+              602,
+              166,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016825986777864918,
+              "mse_reduction": 9.643819500600634e-06,
+              "mse_reduction_ci95": [
+                5.1392214058883685e-06,
+                1.4175333475445002e-05
+              ],
+              "relative_reduction": 0.05420809230031885,
+              "relative_reduction_ci95": [
+                0.040291510758687935,
+                0.06484185490180026
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016825986777864918,
+              "mse_reduction": -8.18273648543292e-06,
+              "mse_reduction_ci95": [
+                -9.018198759343694e-06,
+                -7.128316426552317e-06
+              ],
+              "relative_reduction": -0.051117460809842044,
+              "relative_reduction_ci95": [
+                -0.08057044487316495,
+                -0.033411254907433616
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 2.9894464648061168,
+            "counts": [
+              602,
+              166,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017043148021519036,
+              "mse_reduction": 7.472207064059451e-06,
+              "mse_reduction_ci95": [
+                3.2437982168194896e-06,
+                1.193477340493132e-05
+              ],
+              "relative_reduction": 0.04200141761160107,
+              "relative_reduction_ci95": [
+                0.025029268520806024,
+                0.05508270771938619
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017043148021519036,
+              "mse_reduction": -1.0354348921974102e-05,
+              "mse_reduction_ci95": [
+                -1.1705149539172529e-05,
+                -9.130890623421096e-06
+              ],
+              "relative_reduction": -0.06468349875041082,
+              "relative_reduction_ci95": [
+                -0.09881124826923882,
+                -0.04504232383979424
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 2.9894464648061163,
+            "counts": [
+              602,
+              166,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017068335006934868,
+              "mse_reduction": 7.220337209901118e-06,
+              "mse_reduction_ci95": [
+                2.9401252059339337e-06,
+                1.1850780638648452e-05
+              ],
+              "relative_reduction": 0.04058565238486363,
+              "relative_reduction_ci95": [
+                0.022341408789515033,
+                0.05633457250446215
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017068335006934868,
+              "mse_reduction": -1.0606218776132437e-05,
+              "mse_reduction_ci95": [
+                -1.1934042763162013e-05,
+                -9.283611248722679e-06
+              ],
+              "relative_reduction": -0.06625692683550675,
+              "relative_reduction_ci95": [
+                -0.09999561225202125,
+                -0.04728528044040853
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 2.9894464648061163,
+            "counts": [
+              602,
+              166,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017068335006934868,
+              "mse_reduction": 7.220337209901118e-06,
+              "mse_reduction_ci95": [
+                2.9401252059339337e-06,
+                1.1850780638648452e-05
+              ],
+              "relative_reduction": 0.04058565238486363,
+              "relative_reduction_ci95": [
+                0.022341408789515033,
+                0.05633457250446215
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017068335006934868,
+              "mse_reduction": -1.0606218776132437e-05,
+              "mse_reduction_ci95": [
+                -1.1934042763162013e-05,
+                -9.283611248722679e-06
+              ],
+              "relative_reduction": -0.06625692683550675,
+              "relative_reduction_ci95": [
+                -0.09999561225202125,
+                -0.04728528044040853
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00017068335006934868,
+            "candidate_mse": 0.00017043148021519036,
+            "mse_reduction": 2.518698541583338e-07,
+            "mse_reduction_ci95": [
+              -5.433603715706189e-07,
+              1.0201313860610144e-06
+            ],
+            "relative_reduction": 0.0014756556750028578,
+            "relative_reduction_ci95": [
+              -0.003462018837547434,
+              0.005407140448120985
+            ]
+          }
+        },
+        {
+          "budget": 5,
+          "oracle_mse_lower_bound": 0.00016383441099093626,
+          "oracle": {
+            "cost": 4.996768788987884,
+            "counts": [
+              434,
+              333,
+              0,
+              1
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.0001638396220885833,
+              "mse_reduction": 1.4064065190666497e-05,
+              "mse_reduction_ci95": [
+                8.912509887319213e-06,
+                1.919381706822302e-05
+              ],
+              "relative_reduction": 0.0790543771506578,
+              "relative_reduction_ci95": [
+                0.06520860154703198,
+                0.0917347088092911
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.0001638396220885833,
+              "mse_reduction": -3.7624907953670572e-06,
+              "mse_reduction_ci95": [
+                -4.872939963955029e-06,
+                -2.6025354509684464e-06
+              ],
+              "relative_reduction": -0.023504236769930822,
+              "relative_reduction_ci95": [
+                -0.044573240174295696,
+                -0.012053376535748886
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 4.990877546870101,
+            "counts": [
+              435,
+              333,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.0001659378228010174,
+              "mse_reduction": 1.196586447823241e-05,
+              "mse_reduction_ci95": [
+                6.8037241177876245e-06,
+                1.735495627256019e-05
+              ],
+              "relative_reduction": 0.06726035115534154,
+              "relative_reduction_ci95": [
+                0.050120112434699264,
+                0.0831776538607572
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.0001659378228010174,
+              "mse_reduction": -5.860691507801145e-06,
+              "mse_reduction_ci95": [
+                -7.291807214275063e-06,
+                -4.443764075586406e-06
+              ],
+              "relative_reduction": -0.03661167251345858,
+              "relative_reduction_ci95": [
+                -0.06426829309837014,
+                -0.02166066697954072
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 4.9908775468701005,
+            "counts": [
+              435,
+              333,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016616365096548216,
+              "mse_reduction": 1.1740036313767632e-05,
+              "mse_reduction_ci95": [
+                6.423004749696777e-06,
+                1.7282659310069445e-05
+              ],
+              "relative_reduction": 0.06599096676023172,
+              "relative_reduction_ci95": [
+                0.047549416043726776,
+                0.08247319020474485
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016616365096548216,
+              "mse_reduction": -6.086519672265922e-06,
+              "mse_reduction_ci95": [
+                -7.687899663485118e-06,
+                -4.532159904998187e-06
+              ],
+              "relative_reduction": -0.038022418462242004,
+              "relative_reduction_ci95": [
+                -0.06790869467909207,
+                -0.021843847159247063
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 4.9908775468701005,
+            "counts": [
+              435,
+              333,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016616365096548216,
+              "mse_reduction": 1.1740036313767632e-05,
+              "mse_reduction_ci95": [
+                6.423004749696777e-06,
+                1.7282659310069445e-05
+              ],
+              "relative_reduction": 0.06599096676023172,
+              "relative_reduction_ci95": [
+                0.047549416043726776,
+                0.08247319020474485
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016616365096548216,
+              "mse_reduction": -6.086519672265922e-06,
+              "mse_reduction_ci95": [
+                -7.687899663485118e-06,
+                -4.532159904998187e-06
+              ],
+              "relative_reduction": -0.038022418462242004,
+              "relative_reduction_ci95": [
+                -0.06790869467909207,
+                -0.021843847159247063
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00016616365096548216,
+            "candidate_mse": 0.0001659378228010174,
+            "mse_reduction": 2.2582816446477713e-07,
+            "mse_reduction_ci95": [
+              -2.3268548818104286e-07,
+              6.267928203129713e-07
+            ],
+            "relative_reduction": 0.001359070790468424,
+            "relative_reduction_ci95": [
+              -0.001264722054954504,
+              0.0046277126863964405
+            ]
+          }
+        },
+        {
+          "budget": 8,
+          "oracle_mse_lower_bound": 0.00016040938868661716,
+          "oracle": {
+            "cost": 7.9929231034549275,
+            "counts": [
+              184,
+              583,
+              0,
+              1
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016041435029260734,
+              "mse_reduction": 1.7489336986642456e-05,
+              "mse_reduction_ci95": [
+                1.2875198700642206e-05,
+                2.2061739449341643e-05
+              ],
+              "relative_reduction": 0.09830789487342101,
+              "relative_reduction_ci95": [
+                0.08332330158323507,
+                0.11443281383889849
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016041435029260734,
+              "mse_reduction": -3.372189993910979e-07,
+              "mse_reduction_ci95": [
+                -8.395575524270764e-07,
+                1.9876660773595212e-07
+              ],
+              "relative_reduction": -0.0021066032147553145,
+              "relative_reduction_ci95": [
+                -0.0075841370853666976,
+                0.0009330802503395978
+              ]
+            },
+            "noninferior_to_large": true
+          },
+          "supervised": {
+            "cost": 7.999016478595011,
+            "counts": [
+              184,
+              584,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.0001616957287483937,
+              "mse_reduction": 1.6207958530856104e-05,
+              "mse_reduction_ci95": [
+                1.1364653999024198e-05,
+                2.1044312856233203e-05
+              ],
+              "relative_reduction": 0.09110524227311255,
+              "relative_reduction_ci95": [
+                0.07635428418395969,
+                0.10581638958163855
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.0001616957287483937,
+              "mse_reduction": -1.6185974551774507e-06,
+              "mse_reduction_ci95": [
+                -2.4000957890457643e-06,
+                -8.495725152712908e-07
+              ],
+              "relative_reduction": -0.010111359705794801,
+              "relative_reduction_ci95": [
+                -0.021266500830170454,
+                -0.004076528692826254
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 7.999016478595011,
+            "counts": [
+              184,
+              584,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016210284229482377,
+              "mse_reduction": 1.580084498442602e-05,
+              "mse_reduction_ci95": [
+                1.1153028975622684e-05,
+                2.0554936446496674e-05
+              ],
+              "relative_reduction": 0.08881684930804123,
+              "relative_reduction_ci95": [
+                0.07285287996469474,
+                0.10413030686443345
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016210284229482377,
+              "mse_reduction": -2.025711001607533e-06,
+              "mse_reduction_ci95": [
+                -2.729733922812727e-06,
+                -1.3178579782409853e-06
+              ],
+              "relative_reduction": -0.012654593352856885,
+              "relative_reduction_ci95": [
+                -0.023276401077682727,
+                -0.006781873068668738
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 7.999016478595011,
+            "counts": [
+              184,
+              584,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016210284229482377,
+              "mse_reduction": 1.580084498442602e-05,
+              "mse_reduction_ci95": [
+                1.1153028975622684e-05,
+                2.0554936446496674e-05
+              ],
+              "relative_reduction": 0.08881684930804123,
+              "relative_reduction_ci95": [
+                0.07285287996469474,
+                0.10413030686443345
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016210284229482377,
+              "mse_reduction": -2.025711001607533e-06,
+              "mse_reduction_ci95": [
+                -2.729733922812727e-06,
+                -1.3178579782409853e-06
+              ],
+              "relative_reduction": -0.012654593352856885,
+              "relative_reduction_ci95": [
+                -0.023276401077682727,
+                -0.006781873068668738
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00016210284229482377,
+            "candidate_mse": 0.0001616957287483937,
+            "mse_reduction": 4.0711354643008235e-07,
+            "mse_reduction_ci95": [
+              1.914942752515952e-09,
+              8.830186092249428e-07
+            ],
+            "relative_reduction": 0.002511452240236766,
+            "relative_reduction_ci95": [
+              1.2785473339285524e-05,
+              0.004508093289092481
+            ]
+          }
+        }
+      ]
+    },
+    "cascade": {
+      "costs": [
+        1.0,
+        11.454186054042756,
+        5.89945146176277,
+        6.774473946457722
+      ],
+      "budgets": [
+        {
+          "budget": 1.5,
+          "oracle_mse_lower_bound": 0.0001744709179538753,
+          "oracle": {
+            "cost": 1.4900399712832544,
+            "counts": [
+              732,
+              36,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017452236116947498,
+              "mse_reduction": 3.381326109774818e-06,
+              "mse_reduction_ci95": [
+                1.2550528514528499e-06,
+                5.630999415965713e-06
+              ],
+              "relative_reduction": 0.01900649818723126,
+              "relative_reduction_ci95": [
+                0.009887528318992346,
+                0.024954364343122412
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017452236116947498,
+              "mse_reduction": -1.4445229876258736e-05,
+              "mse_reduction_ci95": [
+                -1.689959304208936e-05,
+                -1.203029942991781e-05
+              ],
+              "relative_reduction": -0.09023918507009687,
+              "relative_reduction_ci95": [
+                -0.1196693212939974,
+                -0.0686059955735259
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 1.4900399712832542,
+            "counts": [
+              732,
+              36,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017569864119219383,
+              "mse_reduction": 2.205046087055962e-06,
+              "mse_reduction_ci95": [
+                6.525502461348273e-07,
+                3.906282720341399e-06
+              ],
+              "relative_reduction": 0.012394605872304213,
+              "relative_reduction_ci95": [
+                0.005029072435160383,
+                0.018014895683951045
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017569864119219383,
+              "mse_reduction": -1.5621509898977592e-05,
+              "mse_reduction_ci95": [
+                -1.8684699950810568e-05,
+                -1.2670432928452159e-05
+              ],
+              "relative_reduction": -0.09758739285728069,
+              "relative_reduction_ci95": [
+                -0.12702342708813408,
+                -0.07684860523032655
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 1.4900399712832542,
+            "counts": [
+              732,
+              36,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017568996080422986,
+              "mse_reduction": 2.2137264750199392e-06,
+              "mse_reduction_ci95": [
+                7.072116716244637e-07,
+                3.871404649184266e-06
+              ],
+              "relative_reduction": 0.012443398497666453,
+              "relative_reduction_ci95": [
+                0.005356385132184474,
+                0.018199355932122917
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017568996080422986,
+              "mse_reduction": -1.5612829511013615e-05,
+              "mse_reduction_ci95": [
+                -1.8575859571671553e-05,
+                -1.2708523031938294e-05
+              ],
+              "relative_reduction": -0.09753316657340208,
+              "relative_reduction_ci95": [
+                -0.12579732426139104,
+                -0.07773635667116796
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 1.4900399712832542,
+            "counts": [
+              732,
+              36,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017568996080422986,
+              "mse_reduction": 2.2137264750199392e-06,
+              "mse_reduction_ci95": [
+                7.072116716244637e-07,
+                3.871404649184266e-06
+              ],
+              "relative_reduction": 0.012443398497666453,
+              "relative_reduction_ci95": [
+                0.005356385132184474,
+                0.018199355932122917
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017568996080422986,
+              "mse_reduction": -1.5612829511013615e-05,
+              "mse_reduction_ci95": [
+                -1.8575859571671553e-05,
+                -1.2708523031938294e-05
+              ],
+              "relative_reduction": -0.09753316657340208,
+              "relative_reduction_ci95": [
+                -0.12579732426139104,
+                -0.07773635667116796
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00017568996080422986,
+            "candidate_mse": 0.00017569864119219383,
+            "mse_reduction": -8.68038796397741e-09,
+            "mse_reduction_ci95": [
+              -2.994863820049431e-07,
+              2.80508894926849e-07
+            ],
+            "relative_reduction": -4.940742159792447e-05,
+            "relative_reduction_ci95": [
+              -0.001819500680129292,
+              0.0014381124210855578
+            ]
+          }
+        },
+        {
+          "budget": 2,
+          "oracle_mse_lower_bound": 0.00017225465885483622,
+          "oracle": {
+            "cost": 1.9936921639910432,
+            "counts": [
+              695,
+              73,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017227871942419407,
+              "mse_reduction": 5.624967855055729e-06,
+              "mse_reduction_ci95": [
+                2.7444365580701443e-06,
+                8.699573907004301e-06
+              ],
+              "relative_reduction": 0.03161805098635418,
+              "relative_reduction_ci95": [
+                0.02154060200466907,
+                0.03844268072723981
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017227871942419407,
+              "mse_reduction": -1.2201588130977825e-05,
+              "mse_reduction_ci95": [
+                -1.3971093615901727e-05,
+                -1.0492271729696985e-05
+              ],
+              "relative_reduction": -0.07622318086540388,
+              "relative_reduction_ci95": [
+                -0.10547318891429441,
+                -0.05569461603992887
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 1.9936921639910432,
+            "counts": [
+              695,
+              73,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017415421328929406,
+              "mse_reduction": 3.7494739899557317e-06,
+              "mse_reduction_ci95": [
+                1.3807992900183308e-06,
+                6.27188675039747e-06
+              ],
+              "relative_reduction": 0.02107586440336282,
+              "relative_reduction_ci95": [
+                0.010525584640644837,
+                0.02887125755476104
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017415421328929406,
+              "mse_reduction": -1.4077081996077823e-05,
+              "mse_reduction_ci95": [
+                -1.6079000811360564e-05,
+                -1.1986358596309072e-05
+              ],
+              "relative_reduction": -0.08793936949240158,
+              "relative_reduction_ci95": [
+                -0.11801178639884999,
+                -0.06840612543702032
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 1.9936921639910434,
+            "counts": [
+              695,
+              73,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017419103962031576,
+              "mse_reduction": 3.7126476589340505e-06,
+              "mse_reduction_ci95": [
+                1.281648506790134e-06,
+                6.296319514831339e-06
+              ],
+              "relative_reduction": 0.020868862898307583,
+              "relative_reduction_ci95": [
+                0.010058402465721657,
+                0.029330253993984916
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017419103962031576,
+              "mse_reduction": -1.4113908327099503e-05,
+              "mse_reduction_ci95": [
+                -1.6223719721786265e-05,
+                -1.1970278502252776e-05
+              ],
+              "relative_reduction": -0.08816942315918191,
+              "relative_reduction_ci95": [
+                -0.11842578342724884,
+                -0.068873025972632
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 1.9936921639910434,
+            "counts": [
+              695,
+              73,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017419103962031576,
+              "mse_reduction": 3.7126476589340505e-06,
+              "mse_reduction_ci95": [
+                1.281648506790134e-06,
+                6.296319514831339e-06
+              ],
+              "relative_reduction": 0.020868862898307583,
+              "relative_reduction_ci95": [
+                0.010058402465721657,
+                0.029330253993984916
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017419103962031576,
+              "mse_reduction": -1.4113908327099503e-05,
+              "mse_reduction_ci95": [
+                -1.6223719721786265e-05,
+                -1.1970278502252776e-05
+              ],
+              "relative_reduction": -0.08816942315918191,
+              "relative_reduction_ci95": [
+                -0.11842578342724884,
+                -0.068873025972632
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00017419103962031576,
+            "candidate_mse": 0.00017415421328929406,
+            "mse_reduction": 3.682633102168135e-08,
+            "mse_reduction_ci95": [
+              -2.7276438056370955e-07,
+              3.9148195914625217e-07
+            ],
+            "relative_reduction": 0.00021141346364285848,
+            "relative_reduction_ci95": [
+              -0.0016008911950336803,
+              0.0021511017288477754
+            ]
+          }
+        },
+        {
+          "budget": 3,
+          "oracle_mse_lower_bound": 0.0001689654376225948,
+          "oracle": {
+            "cost": 2.987384327982087,
+            "counts": [
+              622,
+              146,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016900168845405497,
+              "mse_reduction": 8.901998825194823e-06,
+              "mse_reduction_ci95": [
+                4.5807494908937474e-06,
+                1.3350979087552635e-05
+              ],
+              "relative_reduction": 0.05003830421581784,
+              "relative_reduction_ci95": [
+                0.03590544980265345,
+                0.06035775895131724
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016900168845405497,
+              "mse_reduction": -8.924557160838731e-06,
+              "mse_reduction_ci95": [
+                -9.89427551581675e-06,
+                -7.716887851276039e-06
+              ],
+              "relative_reduction": -0.055751606046034484,
+              "relative_reduction_ci95": [
+                -0.08639607394104717,
+                -0.03653467798797983
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 2.9873843279820864,
+            "counts": [
+              622,
+              146,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017103989158447538,
+              "mse_reduction": 6.863795694774429e-06,
+              "mse_reduction_ci95": [
+                2.7923217276774418e-06,
+                1.1223868905337515e-05
+              ],
+              "relative_reduction": 0.038581525766807435,
+              "relative_reduction_ci95": [
+                0.02113749936738554,
+                0.05192403356863344
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017103989158447538,
+              "mse_reduction": -1.0962760291259125e-05,
+              "mse_reduction_ci95": [
+                -1.2195498726589685e-05,
+                -9.767923958540574e-06
+              ],
+              "relative_reduction": -0.06848423758405836,
+              "relative_reduction_ci95": [
+                -0.1028830810376817,
+                -0.048485270196330234
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 2.9873843279820864,
+            "counts": [
+              622,
+              146,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017130272018661685,
+              "mse_reduction": 6.600967092632952e-06,
+              "mse_reduction_ci95": [
+                2.591932519398673e-06,
+                1.0928904768074212e-05
+              ],
+              "relative_reduction": 0.037104161209832724,
+              "relative_reduction_ci95": [
+                0.01957239838860117,
+                0.05208926127125021
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017130272018661685,
+              "mse_reduction": -1.1225588893400603e-05,
+              "mse_reduction_ci95": [
+                -1.2532682279224142e-05,
+                -9.942633552295631e-06
+              ],
+              "relative_reduction": -0.07012612484189565,
+              "relative_reduction_ci95": [
+                -0.10354700839337981,
+                -0.05108732146050162
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 2.9873843279820864,
+            "counts": [
+              622,
+              146,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00017130272018661685,
+              "mse_reduction": 6.600967092632952e-06,
+              "mse_reduction_ci95": [
+                2.591932519398673e-06,
+                1.0928904768074212e-05
+              ],
+              "relative_reduction": 0.037104161209832724,
+              "relative_reduction_ci95": [
+                0.01957239838860117,
+                0.05208926127125021
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00017130272018661685,
+              "mse_reduction": -1.1225588893400603e-05,
+              "mse_reduction_ci95": [
+                -1.2532682279224142e-05,
+                -9.942633552295631e-06
+              ],
+              "relative_reduction": -0.07012612484189565,
+              "relative_reduction_ci95": [
+                -0.10354700839337981,
+                -0.05108732146050162
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00017130272018661685,
+            "candidate_mse": 0.00017103989158447538,
+            "mse_reduction": 2.6282860214147757e-07,
+            "mse_reduction_ci95": [
+              -5.792635424957856e-07,
+              1.1034572068524534e-06
+            ],
+            "relative_reduction": 0.0015342932199509302,
+            "relative_reduction_ci95": [
+              -0.003766931172206111,
+              0.005838561338364781
+            ]
+          }
+        },
+        {
+          "budget": 5,
+          "oracle_mse_lower_bound": 0.00016467749426674646,
+          "oracle": {
+            "cost": 4.988380877388707,
+            "counts": [
+              475,
+              293,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016469680891025482,
+              "mse_reduction": 1.3206878368994998e-05,
+              "mse_reduction_ci95": [
+                7.998087888102153e-06,
+                1.8403364897068283e-05
+              ],
+              "relative_reduction": 0.07423611377016924,
+              "relative_reduction_ci95": [
+                0.05968453768999727,
+                0.08689145582324592
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016469680891025482,
+              "mse_reduction": -4.619677617038557e-06,
+              "mse_reduction_ci95": [
+                -5.764264499645104e-06,
+                -3.3925252880114463e-06
+              ],
+              "relative_reduction": -0.02885907299635829,
+              "relative_reduction_ci95": [
+                -0.05311239792365791,
+                -0.015654456752221532
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 4.988380877388708,
+            "counts": [
+              475,
+              293,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016673615357021276,
+              "mse_reduction": 1.116753370903704e-05,
+              "mse_reduction_ci95": [
+                6.169196860028592e-06,
+                1.641223435733252e-05
+              ],
+              "relative_reduction": 0.06277291876197999,
+              "relative_reduction_ci95": [
+                0.045969166378275,
+                0.07779449063721347
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016673615357021276,
+              "mse_reduction": -6.659022276996514e-06,
+              "mse_reduction_ci95": [
+                -7.992917040618627e-06,
+                -5.385248699537234e-06
+              ],
+              "relative_reduction": -0.041598835656287844,
+              "relative_reduction_ci95": [
+                -0.07070659293428908,
+                -0.025658269964334537
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 4.988380877388707,
+            "counts": [
+              475,
+              293,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016699848286923688,
+              "mse_reduction": 1.0905204410012933e-05,
+              "mse_reduction_ci95": [
+                5.742464622926491e-06,
+                1.6261720377267843e-05
+              ],
+              "relative_reduction": 0.061298360797296905,
+              "relative_reduction_ci95": [
+                0.043255108551265936,
+                0.0776264708135439
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016699848286923688,
+              "mse_reduction": -6.921351576020622e-06,
+              "mse_reduction_ci95": [
+                -8.367483219492064e-06,
+                -5.49523467639664e-06
+              ],
+              "relative_reduction": -0.04323760377328761,
+              "relative_reduction_ci95": [
+                -0.07402128590972135,
+                -0.026554833824554164
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 4.988380877388707,
+            "counts": [
+              475,
+              293,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016699848286923688,
+              "mse_reduction": 1.0905204410012933e-05,
+              "mse_reduction_ci95": [
+                5.742464622926491e-06,
+                1.6261720377267843e-05
+              ],
+              "relative_reduction": 0.061298360797296905,
+              "relative_reduction_ci95": [
+                0.043255108551265936,
+                0.0776264708135439
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016699848286923688,
+              "mse_reduction": -6.921351576020622e-06,
+              "mse_reduction_ci95": [
+                -8.367483219492064e-06,
+                -5.49523467639664e-06
+              ],
+              "relative_reduction": -0.04323760377328761,
+              "relative_reduction_ci95": [
+                -0.07402128590972135,
+                -0.026554833824554164
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00016699848286923688,
+            "candidate_mse": 0.00016673615357021276,
+            "mse_reduction": 2.6232929902410734e-07,
+            "mse_reduction_ci95": [
+              -1.2589939141586604e-07,
+              6.231789081804587e-07
+            ],
+            "relative_reduction": 0.0015708483964463101,
+            "relative_reduction_ci95": [
+              -0.0007277323116405665,
+              0.0042060098293183355
+            ]
+          }
+        },
+        {
+          "budget": 8,
+          "oracle_mse_lower_bound": 0.00016109797547954262,
+          "oracle": {
+            "cost": 7.990588437070822,
+            "counts": [
+              254,
+              513,
+              0,
+              1
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016110569512169567,
+              "mse_reduction": 1.6797992157554138e-05,
+              "mse_reduction_ci95": [
+                1.2045586055720037e-05,
+                2.153118011101185e-05
+              ],
+              "relative_reduction": 0.0944218324783053,
+              "relative_reduction_ci95": [
+                0.08004680315380037,
+                0.10919212203202466
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016110569512169567,
+              "mse_reduction": -1.0285638284794156e-06,
+              "mse_reduction_ci95": [
+                -1.6667146494953044e-06,
+                -3.5495387666154974e-07
+              ],
+              "relative_reduction": -0.006425426418939106,
+              "relative_reduction_ci95": [
+                -0.01516864475439161,
+                -0.0016495119856548687
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised": {
+            "cost": 7.996681812210906,
+            "counts": [
+              254,
+              514,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.0001624673752012029,
+              "mse_reduction": 1.5436312078046892e-05,
+              "mse_reduction_ci95": [
+                1.046340345040401e-05,
+                2.0506784989275198e-05
+              ],
+              "relative_reduction": 0.08676780292820464,
+              "relative_reduction_ci95": [
+                0.07272911071774661,
+                0.10047835710038337
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.0001624673752012029,
+              "mse_reduction": -2.390243907986663e-06,
+              "mse_reduction_ci95": [
+                -3.3619914129978666e-06,
+                -1.3842874808804123e-06
+              ],
+              "relative_reduction": -0.014931826230746284,
+              "relative_reduction_ci95": [
+                -0.030287019023145713,
+                -0.006482674414455746
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "lq_threshold": {
+            "cost": 7.996681812210906,
+            "counts": [
+              254,
+              514,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016313917362135535,
+              "mse_reduction": 1.476451365789444e-05,
+              "mse_reduction_ci95": [
+                9.966687279809132e-06,
+                1.97824632119629e-05
+              ],
+              "relative_reduction": 0.08299161126839968,
+              "relative_reduction_ci95": [
+                0.06705389719710522,
+                0.09831612551117848
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016313917362135535,
+              "mse_reduction": -3.062042328139114e-06,
+              "mse_reduction_ci95": [
+                -4.0570900524746396e-06,
+                -2.0495945640834167e-06
+              ],
+              "relative_reduction": -0.019128543242884048,
+              "relative_reduction_ci95": [
+                -0.03483722487373907,
+                -0.01038248103316544
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "matched_threshold": {
+            "cost": 7.996681812210906,
+            "counts": [
+              254,
+              514,
+              0,
+              0
+            ],
+            "vs_regression": {
+              "subjects": 12,
+              "baseline_mse": 0.0001779036872792498,
+              "candidate_mse": 0.00016313917362135535,
+              "mse_reduction": 1.476451365789444e-05,
+              "mse_reduction_ci95": [
+                9.966687279809132e-06,
+                1.97824632119629e-05
+              ],
+              "relative_reduction": 0.08299161126839968,
+              "relative_reduction_ci95": [
+                0.06705389719710522,
+                0.09831612551117848
+              ]
+            },
+            "vs_large": {
+              "subjects": 12,
+              "baseline_mse": 0.00016007713129321624,
+              "candidate_mse": 0.00016313917362135535,
+              "mse_reduction": -3.062042328139114e-06,
+              "mse_reduction_ci95": [
+                -4.0570900524746396e-06,
+                -2.0495945640834167e-06
+              ],
+              "relative_reduction": -0.019128543242884048,
+              "relative_reduction_ci95": [
+                -0.03483722487373907,
+                -0.01038248103316544
+              ]
+            },
+            "noninferior_to_large": false
+          },
+          "supervised_vs_matched_threshold": {
+            "subjects": 12,
+            "baseline_mse": 0.00016313917362135535,
+            "candidate_mse": 0.0001624673752012029,
+            "mse_reduction": 6.717984201524511e-07,
+            "mse_reduction_ci95": [
+              1.5300141337585652e-07,
+              1.2792456094719754e-06
+            ],
+            "relative_reduction": 0.004117946690791076,
+            "relative_reduction_ci95": [
+              0.001098688313840576,
+              0.006848837041997921
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
