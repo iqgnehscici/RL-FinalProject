@@ -125,7 +125,11 @@ def main():
     columns = ("seed", "price", "update", "fixed", "validation_cost", "dual", "mse",
                "relative_reduction", "relative_ci_low", "relative_ci_high")
     best = []
-    with np.load(args.routes / "rl_train.npz") as train_data, +         np.load(args.routes / "rl_validation.npz") as valid_data, +         (args.output / "learning.csv").open("w", encoding="utf-8", newline="") as stream:
+    with (
+        np.load(args.routes / "rl_train.npz") as train_data,
+        np.load(args.routes / "rl_validation.npz") as valid_data,
+        (args.output / "learning.csv").open("w", encoding="utf-8", newline="") as stream,
+    ):
         log = csv.DictWriter(stream, fieldnames=columns)
         log.writeheader()
         for price in args.price:
