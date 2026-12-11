@@ -104,3 +104,13 @@ python -m mri_sr.round2_figures --results results/round2 \
 逐片硬预算版本使用 `upgrade_cache --slices-per-subject 12`，默认切片抽样种子为 2031。按固定块 ID 顺序处理，每次只读当前块 LQ 特征、进度和余额。七档结果由 `python -m mri_sr.slice_budget --cache <缓存目录> --output <基线JSON>` 生成。训练作业以相同缓存和基线 JSON 调用 `mri_sr.slice_dqn`，产出逐种子权重和 `evaluation.json`。用 `python -m mri_sr.slice_figures --input <汇总JSON> --output <图路径>` 出图。统计单位为受试者，评价量为前景块平均 MSE。
 
 完整验证见 `results/round3/slice_dqn.json`。图中额外标出与 DQN 平均成本匹配的梯度阈值策略，匹配通过两条阈值策略的概率混合完成。目标成本在阈值策略族可达范围外时，JSON 标记为无法匹配。
+
+## 同预算逐片比较
+
+整片监督使用与逐块监督价格规则相同的 LQ 收益预测，在每张切片内做精确预算分配。新版主表按同一硬预算展示 MSE、实际平均成本、未用预算，以及相对 DQN 的受试者配对差。默认比较旧版五份 DQN 权重。传入 `--long-weights <30,000 次更新的权重目录>` 时，同时评价新版，并以新版为配对参考。
+
+```bash
+python -m mri_sr.slice_same_budget --cache "$RUN_ROOT/logs/round3/slices" \
+    --short-weights "$RUN_ROOT/logs/round3/slice-dqn" \
+    --output results/round4/slice_same_budget_4k
+```
