@@ -126,3 +126,13 @@ python -m mri_sr.slice_same_budget --cache "$RUN_ROOT/logs/round3/slices" \
 ```
 
 正式长训使用 `mri_sr.slice_dqn --rounds 7500`，其余参数与原训练一致。以正式长训权重目录作为 `--long-weights`，并将输出设为 `results/round4/slice_same_budget`，可得到完整的七档主表和配对区间。主表同时列出离散动作成本允许达到的最大花费。
+
+## 任务 D 合成对齐
+
+使用已归档的 MRI 验证相关性和四步路由合成数据重跑。入口只需 CPU。
+
+```bash
+python -m mri_sr.synthetic_information --output results/round5
+```
+
+四联图的旧四步面板将 MRI 相关值投到专长代理轴，新信息时机面板使用合成误差的相关系数。输出 JSON 包含事前分配、付费动态规划、各 DQN 种子及提前知情上界。
