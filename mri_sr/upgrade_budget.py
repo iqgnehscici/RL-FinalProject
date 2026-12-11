@@ -46,7 +46,7 @@ def threshold(context, cost, budget):
     return actions
 
 
-def evaluate(train, valid, margin):
+def evaluate(train, valid, margin, budgets=BUDGETS):
     for key in ("methods", "direct_cost", "price", "protocol_sha256"):
         np.testing.assert_array_equal(train[key], valid[key])
     if np.intersect1d(train["keys"][:, 0], valid["keys"][:, 0]).size:
@@ -73,7 +73,7 @@ def evaluate(train, valid, margin):
         model.fit(train[feature], response)
         predicted = -np.column_stack((np.zeros(len(error)), model.predict(valid[feature])))
         trials = []
-        for budget in BUDGETS:
+        for budget in budgets:
             oracle, bound = allocate(error, cost, budget)
             learned, _ = allocate(predicted, cost, budget)
             base = threshold(valid["lq"], cost, budget)
@@ -106,11 +106,12 @@ def main():
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--margin", type=float, default=0.01)
+    parser.add_argument("--budgets", nargs="+", type=float, default=BUDGETS)
     args = parser.parse_args()
     if not 0 < args.margin < 1:
         parser.error("--margin must lie between zero and one")
     with np.load(args.cache / "rl_train.npz") as train, np.load(args.cache / "rl_validation.npz") as valid:
-        result = evaluate(train, valid, args.margin)
+        result = evaluate(train, valid, args.margin, args.budgets)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(args.output)
