@@ -105,8 +105,10 @@ for (const [index, slide] of deck.slides.items.entries()) {
   await fs.writeFile(path.join(build, "slide-" + String(index + 1).padStart(2, "0") + ".png"), new Uint8Array(await image.arrayBuffer()));
 }
 await fs.mkdir(path.dirname(out), { recursive: true });
+const validated = await fs.mkdtemp(path.join(build, "validated-"));
+const verifiedFile = path.join(validated, path.basename(out));
 await finalizePresentation({
-  workspaceDir: root, candidatePath: candidate, finalPath: out, pythonExecutable: python,
+  workspaceDir: root, candidatePath: candidate, finalPath: verifiedFile, pythonExecutable: python,
   integrityValidatorPath: path.join(skill, "container_tools/inspect_presentation_package_integrity.py"),
   layoutValidatorPath: path.join(skill, "container_tools/inspect_presentation_layout_geometry.py"),
   layoutArgs: ["--expected-slide-size-emu", "12192000,6858000", "--validate-bullet-geometry"],
@@ -114,5 +116,6 @@ await finalizePresentation({
   fontPolicy: { basis: "design", families: [family], scriptFonts: { ea: family } },
   verifyArtifactToolImport: true, receiptPath: path.join(build, "validation.json"),
 });
+await fs.copyFile(verifiedFile, out);
 console.log(out);
 console.log(build);

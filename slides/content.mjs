@@ -83,6 +83,17 @@ export function content(results) {
       ["自适应策略", metrics[label].psnr.toFixed(2) + " dB"],
       ["大模型", metrics.large.psnr.toFixed(2) + " dB"],
     ], source: "results/final_summary.json" });
+    if (metrics.adaptive_fusion) {
+      const pct = 100 * metrics.adaptive_fusion.cost / metrics.large.cost;
+      slides.push({ title: "融合省计算费用，仍落后于大网", entries: [
+        ["模拟总成本", "自适应融合使用大网 " + pct.toFixed(1) + "% 的每图成本"],
+        ["单图延迟", metrics.adaptive_fusion.latency_ms_median.toFixed(1)
+          + " ms 对 " + metrics.large.latency_ms_median.toFixed(1) + " ms"],
+        ["模型失效", "随机停一或两台小网，PSNR 为 "
+          + metrics.adaptive_fusion_down_1.psnr.toFixed(2) + " / "
+          + metrics.adaptive_fusion_down_2.psnr.toFixed(2) + " dB"],
+      ], source: "results/final_summary.json" });
+    }
     if (results.examples) {
       slides.push({ title: "重建样例与误差极端", subtitle: "按自适应融合相对 LQ 的 MSE 改善选择",
         image: results.examples, foot: "每行依次为 LQ、自适应融合、大模型、HQ。",

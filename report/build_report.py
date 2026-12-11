@@ -90,26 +90,54 @@ def generate(build, examples):
     if final:
         metrics = final["metrics"]
         adaptive = "adaptive" if "adaptive" in metrics else "adaptive_fusion"
+        display = (
+            ("lq", "LQ"), ("regression", "一步回归"), ("fixed", "固定策略"), ("dqn", "单选 DQN"),
+            ("fixed_fusion", "固定融合"), (adaptive, "自适应策略"), ("large", "大网络"),
+        )
         section += [
-            r"\subsection{冻结测试}", f"共 {final['participants']} 名受试者。",
+            r"\clearpage\subsection{冻结测试}", f"共 {final['participants']} 名受试者。",
             r"\begin{center}\begin{tabular}{lrrrr}",
             r"\toprule 方法 & PSNR (dB) & SSIM & 成本/图 & 延迟 (ms) \\", r"\midrule",
         ]
-        for method, label in (("lq", "LQ"), ("fixed", "固定策略"), ("dqn", "单选 DQN"),
-                              (adaptive, "自适应策略"), ("large", "大网络")):
+        for method, label in display:
             if method in metrics:
                 row = metrics[method]
+                latency = "--" if method == "lq" else f"{row['latency_ms_median']:.2f}"
                 section.append(f"{label} & {row['psnr']:.2f} & {row['ssim']:.4f} & {row['cost']:.1f} & "
-                               f"{row['latency_ms_median']:.2f} {END}")
+                               f"{latency} {END}")
         section += [r"\bottomrule\end{tabular}\end{center}"]
+        section += [
+            r"\begin{center}\begin{tabular}{lrrrr}",
+            r"\toprule 方法 & 前景 PSNR & 高频 MSE $\times 10^4$ & GMAC/图 & 图/秒 \\", r"\midrule",
+        ]
+        for method, label in display:
+            if method in metrics:
+                row = metrics[method]
+                rate = "--" if method == "lq" else f"{row['throughput_slices_per_s']:.2f}"
+                section.append(
+                    f"{label} & {row['foreground_psnr']:.2f} & {row['high_frequency_mse'] * 1e4:.4f} & "
+                    f"{row['macs'] / 1e9:.2f} & {rate} {END}"
+                )
+        section += [r"\bottomrule\end{tabular}\end{center}"]
+        section.append(
+            "吞吐在同一张 Tesla V100S-PCIE-32GB 上用 8 张切片的批量计时，单图延迟在验证切片上计时。"
+            "通信次数用于模拟成本，物理网络耗时没有计入。"
+        )
         for names, row in final["primary_comparisons"].items():
             label = names.replace("_", r"\_")
             if row["relative_reduction_ci95"] is None:
                 section.append(f"{label} 的绝对 MSE 差为 {row['mse_reduction']:.3g}。")
             else:
                 lo, hi = row["relative_reduction_ci95"]
-                section.append(f"{label} 的 MSE 降幅为 {100 * row['relative_reduction']:.2f}\\%，"
+                direction = "降低" if row["relative_reduction"] >= 0 else "升高"
+                if direction == "升高":
+                    lo, hi = -hi, -lo
+                section.append(f"{label} 的 MSE {direction} {100 * abs(row['relative_reduction']):.2f}\\%，"
                                f"95\\% 区间为 [{100 * lo:.2f}, {100 * hi:.2f}]\\%。")
+        if "adaptive_fusion" in metrics:
+            fraction = 100 * metrics["adaptive_fusion"]["cost"] / metrics["large"]["cost"]
+            section.append(f"自适应融合使用大网 {fraction:.1f}\\% 的计算与通信成本，"
+                           "但图像误差更高，单 GPU 延迟也更高。一步小回归以一次调用获得比融合更低的 MSE。")
         shared = final["joint_failures"]
         if shared:
             section += [
@@ -128,10 +156,18 @@ def generate(build, examples):
                 f"{metrics['adaptive_fusion_down_1']['psnr']:.2f}、"
                 f"{metrics['adaptive_fusion_down_2']['psnr']:.2f} dB。"
             )
+            adaptive_row = metrics["adaptive_fusion"]
+            seam_ratio = (adaptive_row["stitch_boundary_gradient_mse"]
+                          / adaptive_row["adjacent_gradient_mse"])
+            section.append(
+                f"大网停用并回退到 LQ 时为 {metrics['large_down']['psnr']:.2f} dB。"
+                f"自适应融合的边界与邻近区梯度误差之比为 {seam_ratio:.3f}，"
+                "所选图像样例的目视检查未发现明显拼接线。"
+            )
         if examples:
             section += [
                 r"\subsection{重建图像}",
-                r"\begin{center}\includegraphics[width=.86\linewidth]{reconstruction_examples.png}\end{center}",
+                r"\begin{center}\includegraphics[width=.86\linewidth]{build/reconstruction_examples.png}\end{center}",
                 "各行依次为自适应方案相对 LQ 的最低、典型及最高 MSE 改善，按同一强度尺度显示。",
             ]
         abstract = (f"冻结测试纳入 {final['participants']} 人，自适应方案和大网的整图 PSNR 分别为 "
