@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 2026,
+    "price": 0.0,
+    "update": 44000,
+    "fixed": "DCAB",
+    "validation_cost": 4.0,
+    "dual": 0.0,
+    "mse": 0.00021637522149831057,
+    "relative_reduction": 0.0027640233747661114,
+    "relative_ci_low": 0.0013066284969681875,
+    "relative_ci_high": 0.004291840246878564
+  },
+  {
+    "seed": 2027,
+    "price": 0.0,
+    "update": 32000,
+    "fixed": "DCAB",
+    "validation_cost": 4.0,
+    "dual": 0.0,
+    "mse": 0.00021631277923006564,
+    "relative_reduction": 0.0030517333652824163,
+    "relative_ci_low": 0.0015239751199260354,
+    "relative_ci_high": 0.004626648232806473
+  },
+  {
+    "seed": 2028,
+    "price": 0.0,
+    "update": 16000,
+    "fixed": "DCAB",
+    "validation_cost": 4.0,
+    "dual": 0.0,
+    "mse": 0.00021621242922265083,
+    "relative_reduction": 0.003514260286465287,
+    "relative_ci_low": 0.0017236740502994507,
+    "relative_ci_high": 0.005596931546460837
+  },
+  {
+    "seed": 2029,
+    "price": 0.0,
+    "update": 30000,
+    "fixed": "DCAB",
+    "validation_cost": 4.0,
+    "dual": 0.0,
+    "mse": 0.00021633405413012952,
+    "relative_reduction": 0.0029536786023527384,
+    "relative_ci_low": 0.001774813191150315,
+    "relative_ci_high": 0.004568482108879833
+  },
+  {
+    "seed": 2030,
+    "price": 0.0,
+    "update": 13000,
+    "fixed": "DCAB",
+    "validation_cost": 4.0,
+    "dual": 0.0,
+    "mse": 0.00021627040405292064,
+    "relative_reduction": 0.00324710039421916,
+    "relative_ci_low": 0.001814907425432466,
+    "relative_ci_high": 0.004937737644650039
+  }
+]
