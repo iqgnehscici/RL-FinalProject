@@ -1,0 +1,139 @@
+{
+  "protocol": {
+    "mode": "main",
+    "models": {
+      "A": "checkpoints/A/best.pt",
+      "B": "checkpoints/B/best.pt",
+      "C": "checkpoints/C/best.pt",
+      "D": "checkpoints/D-late_shift/best.pt",
+      "large": "checkpoints/large-low/best.pt",
+      "regression": "checkpoints/regression/best.pt"
+    },
+    "methods": {
+      "lq": {
+        "type": "lq"
+      },
+      "A": {
+        "type": "fixed",
+        "order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "B": {
+        "type": "fixed",
+        "order": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "C": {
+        "type": "fixed",
+        "order": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "D": {
+        "type": "fixed",
+        "order": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "regression": {
+        "type": "single",
+        "model": "regression",
+        "steps": 1,
+        "mode": "patch"
+      },
+      "fixed": {
+        "type": "fixed",
+        "order": [
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      "dqn": {
+        "type": "dqn",
+        "policy": "dqn"
+      },
+      "fixed_fusion": {
+        "type": "fixed_fusion",
+        "order": [
+          0,
+          0,
+          0,
+          8
+        ]
+      },
+      "adaptive_fusion": {
+        "type": "fusion",
+        "policy": "adaptive_fusion"
+      },
+      "adaptive_fusion_down_1": {
+        "type": "fusion",
+        "policy": "adaptive_fusion",
+        "disabled": 1
+      },
+      "adaptive_fusion_down_2": {
+        "type": "fusion",
+        "policy": "adaptive_fusion",
+        "disabled": 2
+      },
+      "large": {
+        "type": "single",
+        "model": "large",
+        "steps": 1,
+        "mode": "patch"
+      },
+      "large_down": {
+        "type": "lq"
+      }
+    },
+    "price": 0.25,
+    "seed": 2026,
+    "small_mac": 869569280,
+    "policies": {
+      "dqn": "logs/routes/rl/dqn-0.25-2026.pt",
+      "adaptive_fusion": "logs/routes/fusion/fusion-6.pt"
+    },
+    "selection": {
+      "dqn_seed": 2026,
+      "dqn_validation_feasible": true,
+      "fusion_budget": 6.0,
+      "fusion_validation_feasible": true,
+      "large_run": "large-low"
+    },
+    "primary_comparisons": [
+      [
+        "dqn",
+        "fixed"
+      ],
+      [
+        "adaptive_fusion",
+        "large"
+      ]
+    ]
+  },
+  "sha256": {
+    "checkpoints/A/best.pt": "cab0c7179db6b824a6d5d700ade912a8d91d3d3d423848f24674a6ba6aa3c8d5",
+    "checkpoints/B/best.pt": "3886eb389a05deab87707e0c03c460f64b7d2c8d867ba54f37c9151f30312ad2",
+    "checkpoints/C/best.pt": "c7f8b658e1cd4510329d2232716d649f072641dae3727ba47858a90cd03411e4",
+    "checkpoints/D-late_shift/best.pt": "72bbe89326b224a529c240c21cb7a9a9408d822b9044916bef316faee8d4c9b4",
+    "checkpoints/large-low/best.pt": "a22ceee271fff85acba81f2484d5f09b436433f707761f419de5dc2666873efd",
+    "checkpoints/regression/best.pt": "4bfc1bdb54c069a92afad7aea2a6c56fcfb686236d455d1e4e72427cfda80976",
+    "logs/routes/fusion/fusion-6.pt": "f74ec9b4fcfff3dafc9d8dd6c291f545a466392354d911a2ebd78cba0b8ce7bf",
+    "logs/routes/rl/dqn-0.25-2026.pt": "f93164a0e885de00b782ffb1e93b193792d1f444bddc99f1ab3958e3b678572e"
+  }
+}
