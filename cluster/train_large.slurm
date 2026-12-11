@@ -14,9 +14,11 @@ env_python="${IXI_PYTHON:-$HOME/anaconda3/envs/ixi-mri-sr/bin/python}"
 schedule="$("$env_python" -c 'import json, sys; print(json.load(open(sys.argv[1]))["selected"])' "$run_root/checkpoints/schedule.json")"
 variant="${1:-large}"
 case "$variant" in large|medium|direct_large|direct_medium) ;; *) exit 2 ;; esac
+name="${2:-$variant}"
+[[ "$name" =~ ^[a-zA-Z0-9_-]+$ ]]
 bash cluster/gpu.slurm -m mri_sr.train --data "$run_root/data" \
-    --output "$run_root/checkpoints/$variant" --variant "$variant" --schedule "$schedule" \
-    --steps "${IXI_LARGE_STEPS:-30000}" --patience 5
+    --output "$run_root/checkpoints/$name" --variant "$variant" --schedule "$schedule" \
+    --steps "${IXI_LARGE_STEPS:-30000}" --patience 5 --learning-rate "${IXI_LARGE_LR:-0.0001}"
 exec bash cluster/gpu.slurm -m mri_sr.evaluate_models --data "$run_root/data" \
-    --model "$run_root/checkpoints/$variant/best.pt" --split rl_validation \
-    --output "$run_root/logs/$variant-validation.json"
+    --model "$run_root/checkpoints/$name/best.pt" --split rl_validation \
+    --output "$run_root/logs/$name-validation.json"

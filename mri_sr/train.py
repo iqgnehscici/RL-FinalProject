@@ -107,7 +107,7 @@ def train(args):
     torch.manual_seed(args.seed)
     torch.backends.cudnn.benchmark = device.type == "cuda"
     model = Denoiser(**MODELS[args.variant]).to(device, memory_format=torch.channels_last)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-4)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
     scaler = torch.amp.GradScaler(device.type, enabled=device.type == "cuda")
     probabilities = torch.tensor(STEP_PROBABILITIES.get(args.variant, (0.25,) * 4), device=device)
     rng = torch.Generator(device=device).manual_seed(args.seed + 1)
@@ -120,6 +120,8 @@ def train(args):
         "seed": args.seed, "architecture": MODELS[args.variant],
         "validation_patches": args.validation_patches,
     }
+    if args.learning_rate != 2e-4:
+        run_settings["learning_rate"] = args.learning_rate
     if latest.exists():
         state = torch.load(latest, map_location="cpu", weights_only=True)
         if state["settings"] != run_settings:
@@ -202,11 +204,14 @@ def main():
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--patience", type=int, default=0)
+    parser.add_argument("--learning-rate", type=float, default=2e-4)
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     args = parser.parse_args()
     if min(args.steps, args.validate_every, args.validation_patches, args.batch_size) <= 0:
         parser.error("step counts, validation patch count and batch size must be positive")
+    if not 0 < args.learning_rate < 1:
+        parser.error("learning rate must be between zero and one")
     train(args)
 
 

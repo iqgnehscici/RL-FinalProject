@@ -50,7 +50,14 @@ def main_protocol(root, price, route_run, seed):
     adaptive = lowest_feasible([row for row in fusion if row["method"] == "adaptive_fusion"])
     budget = adaptive["budget"]
     fixed_fusion = next(row for row in fusion if row["method"] == "fixed_fusion" and row["budget"] == budget)
-    large_config = large_configuration(root, "large")
+    large_runs = ["large"]
+    if (root / "logs/large-low-validation.json").exists():
+        large_runs.append("large-low")
+    large_name, large_config = min(
+        ((name, large_configuration(root, name)) for name in large_runs),
+        key=lambda candidate: candidate[1]["mse"],
+    )
+    paths["large"] = f"checkpoints/{large_name}/best.pt"
     best = {
         "lq": {"type": "lq"},
         **{letter: {"type": "fixed", "order": [i] * 4} for i, letter in enumerate("ABCD")},
@@ -75,6 +82,7 @@ def main_protocol(root, price, route_run, seed):
         "selection": {
             "dqn_seed": int(dqn["seed"]), "dqn_validation_feasible": dqn["feasible"],
             "fusion_budget": budget, "fusion_validation_feasible": adaptive["feasible"],
+            "large_run": large_name,
         },
         "primary_comparisons": [["dqn", "fixed"], ["adaptive_fusion", "large"]],
     }
