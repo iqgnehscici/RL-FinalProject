@@ -66,29 +66,64 @@ def replay(data, budget, predict):
     return error.sum(axis=1) / data.length, (budget * data.length - remaining) / data.length, counts
 
 
-def oracle_slice(errors, cost, budgets):
-    """DP over counts of the three costly actions, with action zero implicit."""
-    length, actions = errors.shape
+def slice_allocations(losses, cost, budgets):
+    """Choose one action per patch by exact DP over the expensive action counts."""
+    length, actions = losses.shape
     shape = (length + 1,) * (actions - 1)
     values = np.full(shape, np.inf)
     values[(0,) * (actions - 1)] = 0
-    for error in errors:
+    history = []
+    for error in losses:
         updated = values + error[0]
+        choices = np.zeros(shape, dtype=np.int8)
         for axis in range(actions - 1):
             low = [slice(None)] * (actions - 1)
             high = low.copy()
             low[axis], high[axis] = slice(None, -1), slice(1, None)
             low, high = tuple(low), tuple(high)
-            np.minimum(updated[high], values[low] + error[axis + 1], out=updated[high])
+            candidate = values[low] + error[axis + 1]
+            better = candidate < updated[high]
+            updated[high][better] = candidate[better]
+            choices[high][better] = axis + 1
         values = updated
+        history.append(choices)
     counts = np.indices(shape).reshape(actions - 1, -1).T
     spend = length * cost[0] + counts @ (cost[1:] - cost[0])
     result = []
     for budget in budgets:
         feasible = np.where(spend <= budget * length + 1e-8, values.ravel(), np.inf)
         best = int(feasible.argmin())
-        result.append((feasible[best] / length, spend[best] / length))
+        if not np.isfinite(feasible[best]):
+            raise ValueError("Slice budget cannot pay for the cheapest allocation.")
+        state = list(np.unravel_index(best, shape))
+        selected = np.zeros(length, dtype=int)
+        for step in reversed(range(length)):
+            action = history[step][tuple(state)]
+            selected[step] = action
+            if action:
+                state[action - 1] -= 1
+        result.append(selected)
     return np.asarray(result)
+
+
+def oracle_slice(errors, cost, budgets):
+    actions = slice_allocations(errors, cost, budgets)
+    error = errors[np.arange(len(errors)), actions].mean(axis=1)
+    return np.column_stack((error, cost[actions].mean(axis=1)))
+
+
+def allocated_outcomes(episodes, predicted_errors, budgets):
+    """Allocate using the supplied predictions, then score against held-out targets."""
+    errors = np.empty((len(budgets), episodes.count))
+    costs = np.empty_like(errors)
+    counts = np.zeros((len(budgets), len(episodes.cost)), dtype=int)
+    for i, length in enumerate(episodes.length):
+        chosen = slice_allocations(predicted_errors[i, :length], episodes.cost, budgets)
+        errors[:, i] = episodes.errors[i, np.arange(length), chosen].mean(axis=1)
+        costs[:, i] = episodes.cost[chosen].mean(axis=1)
+        for row, actions in enumerate(chosen):
+            counts[row] += np.bincount(actions, minlength=len(episodes.cost))
+    return list(zip(errors, costs, counts))
 
 
 def subject_mean(values, subjects):
@@ -138,21 +173,26 @@ def fit_baselines(train, valid, budgets):
     threshold_grid = np.quantile(x[:, 2], np.linspace(0, 1, 31))
     prices = np.r_[0, np.geomspace(1e-8, 1e-3, 42)]
     results = []
+    outcomes = []
     for budget in budgets:
         minimum = lambda result: subject_mean(result[0], train.subject)
         threshold = min(threshold_grid, key=lambda t: minimum(replay(train, budget, gradient_policy(train, t))))
+        observed = {"lq_gradient": replay(valid, budget, gradient_policy(valid, threshold))}
         row = {"budget": budget, "lq_gradient": {
-            **metrics(valid, replay(valid, budget, gradient_policy(valid, threshold)), budget),
+            **metrics(valid, observed["lq_gradient"], budget),
             "threshold": float(threshold),
         }}
         for name, (learning, held_out) in gain_predictions.items():
             def penalized(gain, price):
                 return lambda rows, step, remaining: gain[rows, step] - price * train.cost
             price = min(prices, key=lambda value: minimum(replay(train, budget, penalized(learning, value))))
-            row[name] = {**metrics(valid, replay(valid, budget, penalized(held_out, price)), budget),
+            observed[name] = replay(valid, budget, penalized(held_out, price))
+            row[name] = {**metrics(valid, observed[name], budget),
                          "lambda": float(price)}
         results.append(row)
-    return results
+        outcomes.append(observed)
+    whole_slice = allocated_outcomes(valid, -gain_predictions["supervised_price"][1], budgets)
+    return results, outcomes, whole_slice
 
 
 def read_episodes(path):
@@ -171,11 +211,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     train, valid = read_episodes(args.cache)
-    frontiers = np.stack([oracle_slice(valid.errors[i, :n], valid.cost, BUDGETS)
-                          for i, n in enumerate(valid.length)])
-    results = fit_baselines(train, valid, BUDGETS)
-    for i, row in enumerate(results):
-        row["oracle"] = metrics(valid, (*frontiers[:, i].T, None), row["budget"])
+    oracle = allocated_outcomes(valid, valid.errors, BUDGETS)
+    results, _, whole_slice = fit_baselines(train, valid, BUDGETS)
+    for row, optimal, supervised in zip(results, oracle, whole_slice):
+        row["oracle"] = metrics(valid, optimal, row["budget"])
+        row["supervised_slice"] = metrics(valid, supervised, row["budget"])
     summary = {
         "slice_seed": valid.seed,
         "training_slices": train.count, "validation_slices": valid.count,
