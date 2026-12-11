@@ -62,10 +62,11 @@ def match_fixed_cost(target, costs, routes, means):
                 loss = (1 - weight) * means[low] + weight * means[high]
                 candidates.append((loss, low, high, weight))
     _, low, high, weight = min(candidates)
-    return low, high, weight
+    return low, high, float(weight)
 
 
-def train(train_cache, validation, budget, evaluation_budget, seed, updates, every, device, log):
+def train(train_cache, validation, budget, evaluation_budget, seed, updates, every, device, log,
+          final_checkpoint=None):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     v_mse, subjects = validation.mse, validation.keys[:, 0]
@@ -135,7 +136,7 @@ def train(train_cache, validation, budget, evaluation_budget, seed, updates, eve
                 "training_budget": budget, "evaluation_budget": evaluation_budget,
                 "budget_pass": mean_cost <= evaluation_budget + 1e-7,
                 "matched_fixed_low": route_label(low), "matched_fixed_high": route_label(high),
-                "matched_high_weight": weight, "matched_cost": matched_cost,
+                "matched_high_weight": weight, "matched_cost": float(matched_cost),
                 "matched_mse": matched["baseline_mse"],
                 "matched_mse_reduction": matched["mse_reduction"],
                 "matched_mse_ci_low": matched["mse_reduction_ci95"][0],
@@ -148,6 +149,16 @@ def train(train_cache, validation, budget, evaluation_budget, seed, updates, eve
             priority = (not row["budget_pass"], row["mse"])
             if best is None or priority < best[0]:
                 best = priority, row
+    if final_checkpoint is not None:
+        temporary = final_checkpoint.with_suffix(".tmp")
+        torch.save({
+            "model": {key: value.detach().cpu() for key, value in online.state_dict().items()},
+            "feature_center": torch.from_numpy(train_cache.feature_center),
+            "feature_scale": torch.from_numpy(train_cache.feature_scale),
+            "obs_scale": torch.from_numpy(train_cache.obs_scale),
+            "validation": row,
+        }, temporary)
+        temporary.replace(final_checkpoint)
     return best[1]
 
 
@@ -162,6 +173,8 @@ def main():
     parser.add_argument("--budget", type=float, default=5.0)
     parser.add_argument("--evaluation-budget", type=float,
                         help="Validation budget and fixed reward reference; defaults to --budget.")
+    parser.add_argument("--save-final", action="store_true",
+                        help="Save the final update and training normalization per price and seed.")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     evaluation_budget = args.budget if args.evaluation_budget is None else args.evaluation_budget
@@ -187,8 +200,9 @@ def main():
             train_cache = OfflineRoutes(train_data, price)
             validation = OfflineRoutes(valid_data, price, train_cache)
             for seed in args.seeds:
+                final_checkpoint = args.output / f"refit-{price:g}-{seed}.pt" if args.save_final else None
                 row = train(train_cache, validation, args.budget, evaluation_budget, seed, args.updates,
-                            args.every, args.device, log)
+                            args.every, args.device, log, final_checkpoint)
                 best.append(row)
                 stream.flush()
                 (args.output / "best.json").write_text(
