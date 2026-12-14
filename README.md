@@ -2,6 +2,20 @@
 
 基于 IXI PD 脑 MRI 的 2 倍超分实验。执行顺序和验收标准见 [项目计划](MRI%20超分项目执行计划.md)，已运行的操作、作业与结果见 [实验日志](Progress/experiment_log.md)。
 
+## 两个分支的研究主线
+
+[讨论短版](Progress/storyline.md) · [详细版与 Shared Mistakes 证据](Progress/storyline_explained.md) · [20 步整图实验](https://github.com/iqgnehscici/RL-FinalProject/blob/task-f-ensemble/zac_RL_project_round1/docs/RESULTS_SUMMARY.md)
+
+两条路线的训练目标和评分尺度不同，不能直接比较绝对 PSNR。亮度对照使用 12 名路由验证受试者的全部 1,152 张切片，保留正式测试集。在代码目录运行以下命令，运行根目录需包含数据、模型和冻结的策略权重。
+
+```bash
+export IXI_RUN_ROOT="$(realpath ../data)/.."
+bash cluster/submit_gpu.sh -m mri_sr.brightness_eval "$IXI_RUN_ROOT" ../logs/brightness.csv
+sbatch -p bme_gpupub --gres=gpu:TeslaV100-SXM2-32GB:1 -c 4 --mem=20G -t 00:25:00 -o ../logs/refit-%j.out cluster/brightness_refit.sh
+```
+
+第一组复用第一轮权重。第二组只重训一步回归网络，改用原始 HQ 作为目标，汇总到 `../logs/raw-target/refit.csv`。两组均报告按受试者等权的 PSNR、MSE、SSIM。`raw_clipped` 对齐队友的输出范围，`raw` 保留原始预测，`hq_scaled` 仅用于检查乘以原受试者系数的影响。对重训网络，主指标看 `raw_clipped`。没有重训的 DQN 分数只表示旧权重移除输出校正后的表现。
+
 ## 集群环境
 
 在服务器的项目目录保留四个子目录 `code/`、`data/`、`checkpoints/`、`logs/`。以下命令从 `code/` 执行。
