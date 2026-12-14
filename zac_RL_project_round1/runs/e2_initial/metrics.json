@@ -1,0 +1,8 @@
+{
+  "runs": [
+    "unet_s",
+    "nafnet_t",
+    "restormer_t",
+    "srresnet_t"
+  ]
+}

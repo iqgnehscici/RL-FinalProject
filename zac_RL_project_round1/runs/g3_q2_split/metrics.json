@@ -1,0 +1,16 @@
+{
+  "gate_g3": "pass",
+  "oracle_psnr_gain_db": 0.19075875232617057,
+  "oracle_mse_gain_pct": 3.977748581986573,
+  "oracle_psnr_gain_95ci_db": [
+    0.13032411900348947,
+    0.25877190117413834
+  ],
+  "oracle_mse_relative_95ci_pct": [
+    -5.470137944747046,
+    -2.5348775724064776
+  ],
+  "best_fixed_arm": 48,
+  "best_mse_fixed_arm": 192,
+  "distinguish": "PSNR oracle and MSE oracle are computed against their metric-optimal fixed schedule."
+}

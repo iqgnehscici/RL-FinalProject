@@ -1,0 +1,16 @@
+{
+  "kernel_macs": 12240526336,
+  "explicit_attention_macs": 0,
+  "parameters": 1553441,
+  "thop_raw_ops": 12240526336,
+  "macs": 12240526336,
+  "cost_u": 6.209237467651669,
+  "method": "THOP operations plus explicit attention matmuls; kernel_macs is a conv/linear cross-check",
+  "median_ms": 3.821568012237549,
+  "p95_ms": 3.857459247112274,
+  "allocated_peak_mib": 158.615234375,
+  "local_forwards_per_second": 258.22497329314183,
+  "batch": 1,
+  "warmup": 50,
+  "timed": 200
+}

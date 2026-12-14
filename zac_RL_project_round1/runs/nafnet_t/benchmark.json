@@ -1,0 +1,13 @@
+{
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "batch": 16,
+  "patch": 128,
+  "median_seconds_per_step": 0.05538976192474365,
+  "p95_seconds_per_step": 0.05566638838499784,
+  "target_step_count": 30000,
+  "projected_training_hours": 0.46158134937286377,
+  "timed_warmup": [
+    24,
+    6
+  ]
+}

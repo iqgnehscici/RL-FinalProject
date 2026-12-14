@@ -1,0 +1,55 @@
+{
+  "gate": "pass",
+  "members": [
+    "unet_s",
+    "nafnet_t",
+    "restormer_t",
+    "srresnet_t"
+  ],
+  "spread_db": 1.1301140195379702,
+  "valid_psnr": {
+    "unet_s": 34.0164274610579,
+    "nafnet_t": 33.74422298558056,
+    "restormer_t": 34.0725657598426,
+    "srresnet_t": 32.94245174030463
+  },
+  "forward_cost_u": {
+    "unet_s": 1.0,
+    "nafnet_t": 0.9425104524974314,
+    "restormer_t": 1.037572890878472,
+    "srresnet_t": 1.0224321581102238
+  },
+  "converged": {
+    "unet_s": true,
+    "nafnet_t": true,
+    "restormer_t": true,
+    "srresnet_t": true
+  },
+  "resume_history": {
+    "unet_s": {
+      "before_resume_steps": 57500,
+      "after_resume_steps": 75000,
+      "converged": true,
+      "best_step": 62500
+    },
+    "nafnet_t": {
+      "before_resume_steps": 57500,
+      "after_resume_steps": 75000,
+      "converged": true,
+      "best_step": 62500
+    },
+    "restormer_t": {
+      "before_resume_steps": 57500,
+      "after_resume_steps": 70000,
+      "converged": true,
+      "best_step": 70000
+    },
+    "srresnet_t": {
+      "before_resume_steps": 82500,
+      "after_resume_steps": 97500,
+      "converged": true,
+      "best_step": 97500
+    }
+  },
+  "previous_gate": "runs/v2_previous_stop/e2_gate.json"
+}

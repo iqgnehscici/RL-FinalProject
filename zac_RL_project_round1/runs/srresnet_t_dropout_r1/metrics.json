@@ -1,0 +1,24 @@
+{
+  "origin_run": "srresnet_t",
+  "steps": 4000,
+  "best_step": 4000,
+  "alpha_bounds": [
+    0.0,
+    0.5
+  ],
+  "peer_mix_probability": 0.5,
+  "same_process": {
+    "steps": 250,
+    "beta": "cosine",
+    "objective": "v",
+    "ddim_eta": 0.0,
+    "noise_seeds": [
+      2026,
+      2027,
+      2028,
+      2029
+    ],
+    "condition_prior_sigma": 0.075
+  },
+  "train_gpu_hours": 0.037781596758092444
+}

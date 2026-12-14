@@ -1,0 +1,85 @@
+{
+  "gate": "failed",
+  "primary_mode": "(10,20)",
+  "groups": {
+    "q2_avg": {
+      "gate": "pass",
+      "quality": {
+        "psnr_delta_db": -0.03445173551638947,
+        "psnr_ci_95": [
+          -0.29624826946916677,
+          0.2197601593409972
+        ],
+        "mse_delta_percent": -1.1874660633506617,
+        "mse_ci_95": [
+          -7.759150217604032,
+          5.485426571530489
+        ],
+        "draws": 5000,
+        "subjects": 32
+      },
+      "cost_u": 44.05672320349354,
+      "budget_u": 124.18474935303338
+    },
+    "q2_split": {
+      "gate": "pass",
+      "quality": {
+        "psnr_delta_db": 0.008982587605714576,
+        "psnr_ci_95": [
+          -0.19129213547954926,
+          0.1997452802490445
+        ],
+        "mse_delta_percent": -3.0038385525291145,
+        "mse_ci_95": [
+          -7.993760956066963,
+          2.256722432584329
+        ],
+        "draws": 5000,
+        "subjects": 32
+      },
+      "cost_u": 19.83258166829979,
+      "budget_u": 124.18474935303338
+    },
+    "q3_10": {
+      "gate": "failed",
+      "quality": {
+        "psnr_delta_db": -0.5294626634567976,
+        "psnr_ci_95": [
+          -0.6793781286881614,
+          -0.3910671394318347
+        ],
+        "mse_delta_percent": 7.727641705985344,
+        "mse_ci_95": [
+          3.008444199989799,
+          13.62111831089068
+        ],
+        "draws": 5000,
+        "subjects": 32
+      },
+      "cost_u": 20.07167692422068,
+      "budget_u": 62.09237467651669
+    },
+    "q3_5": {
+      "gate": "failed",
+      "quality": {
+        "psnr_delta_db": -0.9487646091729397,
+        "psnr_ci_95": [
+          -1.1085941674342992,
+          -0.7955470857986556
+        ],
+        "mse_delta_percent": 19.195692193366142,
+        "mse_ci_95": [
+          12.436535435016019,
+          27.06928431533633
+        ],
+        "draws": 5000,
+        "subjects": 32
+      },
+      "cost_u": 20.12669381295771,
+      "budget_u": 31.046187338258346
+    }
+  },
+  "all_required_validation_complete": true,
+  "freeze_authorized_after_negative_gates": true,
+  "user_scope": "Complete swap assessment, Q1–Q3 and frozen test, regardless of outcome."
+}

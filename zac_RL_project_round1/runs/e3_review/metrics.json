@@ -1,0 +1,23 @@
+{
+  "trial": 1,
+  "models": [
+    "unet_s_dropout_r1",
+    "nafnet_t_dropout_r1",
+    "restormer_t_dropout_r1",
+    "srresnet_t_dropout_r1"
+  ],
+  "montage": "results/e3_swap_r1.png",
+  "numerical_gate": "pass",
+  "drops_db": {
+    "cycle_ABCD": -0.5263848304748464,
+    "A60_C40": -0.5867282897233963
+  },
+  "review": "pass",
+  "continue_after_negative_gate": true,
+  "reason": "User requested completion of remaining experimental comparisons.",
+  "gate_g2": "pass",
+  "review_observations": "复核换手分数最不利的六张验证切片合图（噪声种子 2026）。交替与分段轨迹保留可见脑轮廓和脑室结构，未观察到相对于全 A 或全 B 路线新增的明显畸变、重复边界或条带。轻微纹理强度差异仍可见。",
+  "visual_reviewed_examples": 6,
+  "visual_noise_seed": 2026,
+  "reviewed_at": "2026-12-12T12:57:51.833101"
+}

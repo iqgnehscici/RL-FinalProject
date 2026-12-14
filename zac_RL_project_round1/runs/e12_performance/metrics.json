@@ -1,0 +1,115 @@
+{
+  "device": "Tesla V100S-PCIE-32GB",
+  "batch_size": 1,
+  "modes": {
+    "q1": {
+      "serial": {
+        "median_ms": 108.93260955810547,
+        "p95_ms": 110.74892807006836,
+        "local_images_per_second": 9.14765709223381,
+        "allocated_peak_mib": 178.44970703125,
+        "repetitions": 60,
+        "warmup": 20,
+        "device": "Tesla V100S-PCIE-32GB",
+        "deployment": "One GPU, batch 1, local serial member calls without measured network transport"
+      },
+      "cuda_streams": {
+        "median_ms": 108.41139221191406,
+        "p95_ms": 110.30722312927246,
+        "local_images_per_second": 9.186646608039657,
+        "allocated_peak_mib": 178.44970703125,
+        "repetitions": 60,
+        "warmup": 20,
+        "device": "Tesla V100S-PCIE-32GB",
+        "deployment": "One V100, batch 1, sequential DDIM updates with one member per update"
+      },
+      "max_abs_output_difference": 0.0,
+      "arm": 54,
+      "network_parallelizable_updates": 0
+    },
+    "q2_avg": {
+      "serial": {
+        "median_ms": 266.85899353027344,
+        "p95_ms": 270.61253509521487,
+        "local_images_per_second": 3.7370105769878914,
+        "allocated_peak_mib": 194.91943359375,
+        "repetitions": 60,
+        "warmup": 20,
+        "device": "Tesla V100S-PCIE-32GB",
+        "deployment": "One GPU, batch 1, local serial member calls without measured network transport"
+      },
+      "cuda_streams": {
+        "median_ms": 269.8992614746094,
+        "p95_ms": 272.8014251708984,
+        "local_images_per_second": 3.695354357120366,
+        "allocated_peak_mib": 195.13916015625,
+        "repetitions": 60,
+        "warmup": 20,
+        "device": "Tesla V100S-PCIE-32GB",
+        "deployment": "One V100, batch 1, parallel CUDA streams for independent same-step members"
+      },
+      "max_abs_output_difference": 0.0,
+      "arm": 216,
+      "network_parallelizable_updates": 20
+    },
+    "q2_split": {
+      "serial": {
+        "median_ms": 127.1014404296875,
+        "p95_ms": 129.5700538635254,
+        "local_images_per_second": 7.8315891427518896,
+        "allocated_peak_mib": 194.69970703125,
+        "repetitions": 60,
+        "warmup": 20,
+        "device": "Tesla V100S-PCIE-32GB",
+        "deployment": "One GPU, batch 1, local serial member calls without measured network transport"
+      },
+      "cuda_streams": {
+        "median_ms": 126.81779098510742,
+        "p95_ms": 129.76639938354492,
+        "local_images_per_second": 7.845971888256036,
+        "allocated_peak_mib": 194.69970703125,
+        "repetitions": 60,
+        "warmup": 20,
+        "device": "Tesla V100S-PCIE-32GB",
+        "deployment": "One V100, batch 1, sequential DDIM updates with one member per update"
+      },
+      "max_abs_output_difference": 0.0,
+      "arm": 192,
+      "network_parallelizable_updates": 0
+    }
+  },
+  "big": {
+    "5": {
+      "median_ms": 25.429503440856934,
+      "p95_ms": 25.61587200164795,
+      "local_images_per_second": 39.23464726666011,
+      "allocated_peak_mib": 175.39697265625,
+      "repetitions": 60,
+      "warmup": 20,
+      "device": "Tesla V100S-PCIE-32GB",
+      "deployment": "One GPU, batch 1, local serial member calls without measured network transport"
+    },
+    "10": {
+      "median_ms": 50.71462440490723,
+      "p95_ms": 51.03160457611084,
+      "local_images_per_second": 19.679829664979856,
+      "allocated_peak_mib": 175.39697265625,
+      "repetitions": 60,
+      "warmup": 20,
+      "device": "Tesla V100S-PCIE-32GB",
+      "deployment": "One GPU, batch 1, local serial member calls without measured network transport"
+    },
+    "20": {
+      "median_ms": 101.59462356567383,
+      "p95_ms": 102.26072196960449,
+      "local_images_per_second": 9.830080882359637,
+      "allocated_peak_mib": 175.39697265625,
+      "repetitions": 60,
+      "warmup": 20,
+      "device": "Tesla V100S-PCIE-32GB",
+      "deployment": "One GPU, batch 1, local serial member calls without measured network transport"
+    }
+  },
+  "plot": "results/e12_performance/serial_vs_streams.png",
+  "scope": "One V100, local CUDA streams; tensor transfer over an external network is unmeasured. Timing input fixed before measurement."
+}

@@ -1,0 +1,10 @@
+{
+  "kernel_macs": 7930148656,
+  "explicit_attention_macs": 0,
+  "parameters": 1126597,
+  "thop_raw_ops": 7930148656,
+  "macs": 7930148656,
+  "cost_u": 4.022717226959833,
+  "target_g": 4,
+  "method": "THOP with explicit attention cross-check, one 240x240 forward"
+}

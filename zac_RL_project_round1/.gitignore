@@ -1,0 +1,15 @@
+.runtime/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.log

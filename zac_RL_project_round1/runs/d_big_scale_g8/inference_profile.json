@@ -1,0 +1,17 @@
+{
+  "kernel_macs": 15826606640,
+  "explicit_attention_macs": 0,
+  "parameters": 2146533,
+  "thop_raw_ops": 15826606640,
+  "macs": 15826606640,
+  "cost_u": 8.028344226167164,
+  "target_g": 8,
+  "method": "THOP with explicit attention cross-check, one 240x240 forward",
+  "median_ms": 4.485631942749023,
+  "p95_ms": 4.536371397972107,
+  "allocated_peak_mib": 163.67724609375,
+  "local_forwards_per_second": 222.989464022202,
+  "batch": 1,
+  "warmup": 50,
+  "timed": 200
+}

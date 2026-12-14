@@ -1,0 +1,129 @@
+{
+  "splits": {
+    "train": {
+      "pairs": 9696,
+      "subjects": 101,
+      "HQ": {
+        "lo": 0.0,
+        "hi": 1.0,
+        "dtype": {
+          "float32": 9696
+        },
+        "shape": {
+          "240x240x1": 9696
+        }
+      },
+      "LQ": {
+        "lo": 0.0,
+        "hi": 1.0768938064575195,
+        "dtype": {
+          "float32": 9696
+        },
+        "shape": {
+          "240x240x1": 9696
+        }
+      }
+    },
+    "valid": {
+      "pairs": 3072,
+      "subjects": 32,
+      "HQ": {
+        "lo": 0.0,
+        "hi": 1.0,
+        "dtype": {
+          "float32": 3072
+        },
+        "shape": {
+          "240x240x1": 3072
+        }
+      },
+      "LQ": {
+        "lo": 0.0,
+        "hi": 1.0629213598928313,
+        "dtype": {
+          "float64": 3072
+        },
+        "shape": {
+          "240x240x1": 3072
+        }
+      }
+    },
+    "test": {
+      "pairs": 4128,
+      "subjects": 43,
+      "HQ": {
+        "lo": null,
+        "hi": null,
+        "dtype": {
+          "float32": 4128
+        },
+        "shape": {
+          "240x240x1": 4128
+        }
+      },
+      "LQ": {
+        "lo": null,
+        "hi": null,
+        "dtype": {
+          "float32": 960,
+          "float64": 3168
+        },
+        "shape": {
+          "240x240x1": 4128
+        }
+      }
+    }
+  },
+  "overlaps": {
+    "train/valid": {
+      "filename": 0,
+      "file_sha256": 0,
+      "pixel_sha256": 0,
+      "pair_key": 0,
+      "subject": 0
+    },
+    "train/test": {
+      "filename": 0,
+      "file_sha256": 0,
+      "pixel_sha256": 0,
+      "pair_key": 0,
+      "subject": 0
+    },
+    "valid/test": {
+      "filename": 0,
+      "file_sha256": 0,
+      "pixel_sha256": 0,
+      "pair_key": 0,
+      "subject": 0
+    }
+  },
+  "shape": [
+    240,
+    240,
+    1
+  ],
+  "gate": "pass",
+  "baseline": {
+    "psnr_db": 28.94528621931871,
+    "mse": 0.0017951087965807726,
+    "ssim": 0.9402341719057098
+  },
+  "degradation_diagnostic_db": {
+    "torch_2x": {
+      "vs_lq": 30.62247866833682,
+      "vs_hq": 35.26533085439703
+    },
+    "pillow_2x": {
+      "vs_lq": 30.48746543953234,
+      "vs_hq": 34.886886065733464
+    },
+    "torch_4x": {
+      "vs_lq": 27.658788069234404,
+      "vs_hq": 29.08549200721438
+    },
+    "pillow_4x": {
+      "vs_lq": 27.396717919134485,
+      "vs_hq": 28.873893394970313
+    }
+  }
+}

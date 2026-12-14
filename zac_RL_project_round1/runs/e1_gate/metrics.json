@@ -1,0 +1,22 @@
+{
+  "attempts": [
+    {
+      "gate": "pass",
+      "model": "d_big",
+      "retry": 0,
+      "baseline_db": 28.94528621931871,
+      "psnr20_db": 34.78589613673587,
+      "gain_db": 5.8406099174171615,
+      "converged": true,
+      "threshold_db": 1.5
+    }
+  ],
+  "gate": "pass",
+  "model": "d_big",
+  "retry": 0,
+  "baseline_db": 28.94528621931871,
+  "psnr20_db": 34.78589613673587,
+  "gain_db": 5.8406099174171615,
+  "converged": true,
+  "threshold_db": 1.5
+}

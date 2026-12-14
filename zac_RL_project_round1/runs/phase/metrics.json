@@ -1,0 +1,40 @@
+{
+  "plot": "results/budget_ratio_phase.png",
+  "rho_source": "runs/e4_diversity/metrics.json",
+  "points": [
+    {
+      "ratio": 1,
+      "rho": 0.8629798574003192,
+      "mse_delta_pct": -1.1874660633506617,
+      "ci": [
+        -7.759150217604032,
+        5.485426571530489
+      ],
+      "cost": 44.05672320349354,
+      "big_cost": 124.18474935303338
+    },
+    {
+      "ratio": 2,
+      "rho": 0.8629798574003192,
+      "mse_delta_pct": 7.727641705985344,
+      "ci": [
+        3.008444199989799,
+        13.62111831089068
+      ],
+      "cost": 20.07167692422068,
+      "big_cost": 62.09237467651669
+    },
+    {
+      "ratio": 4,
+      "rho": 0.8629798574003192,
+      "mse_delta_pct": 19.195692193366142,
+      "ci": [
+        12.436535435016019,
+        27.06928431533633
+      ],
+      "cost": 20.12669381295771,
+      "big_cost": 31.046187338258346
+    }
+  ],
+  "interpretation": "Measured points only. A crossing cannot be identified from undifferentiated or missing measurements."
+}

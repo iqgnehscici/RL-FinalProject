@@ -1,0 +1,87 @@
+protocol: S
+shape:
+- 240
+- 240
+- 1
+seed: 2026
+diffusion:
+  steps: 250
+  beta: cosine
+  objective: v
+  ddim_eta: 0.0
+  noise_seeds:
+  - 2026
+  - 2027
+  - 2028
+  - 2029
+  condition_prior_sigma: 0.075
+ddim_grids:
+  '5':
+  - 249
+  - 187
+  - 124
+  - 62
+  - 0
+  - -1
+  '10':
+  - 249
+  - 221
+  - 194
+  - 166
+  - 138
+  - 111
+  - 83
+  - 55
+  - 28
+  - 0
+  - -1
+  '20':
+  - 249
+  - 236
+  - 223
+  - 210
+  - 197
+  - 183
+  - 170
+  - 157
+  - 144
+  - 131
+  - 118
+  - 105
+  - 92
+  - 79
+  - 66
+  - 52
+  - 39
+  - 26
+  - 13
+  - 0
+  - -1
+exp_id: srresnet_t
+model:
+  architecture: srresnet
+  width: 16
+  dilations:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 3
+  - 2
+  - 1
+train:
+  batch: 16
+  crop: 128
+  lr: 0.0002
+  min_lr: 2.5e-05
+  weight_decay: 0.0001
+  planned_steps: 30000
+  minimum_steps: 30000
+  max_steps: 45000
+  eval_every: 2500
+  patience: 5
+  meaningful_delta_db: 0.02
+  checkpoint_every: 1000
+  ema: 0.999
+  panel_per_subject: 6
+  structural_loss_weight: 0.02

@@ -1,0 +1,9 @@
+{
+  "kernel_macs": 1808243392,
+  "explicit_attention_macs": 0,
+  "parameters": 272417,
+  "thop_raw_ops": 1858009792,
+  "macs": 1858009792,
+  "cost_u": 0.9425104524974314,
+  "method": "THOP operations plus explicit attention matmuls; kernel_macs is a conv/linear cross-check"
+}

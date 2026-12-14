@@ -1,0 +1,115 @@
+{
+  "model_files": {
+    "d_big": {
+      "config": "runs/d_big/config.yaml",
+      "weight": "runs/d_big/best.pth"
+    },
+    "nafnet_t_dropout_r1": {
+      "config": "runs/nafnet_t_dropout_r1/config.yaml",
+      "weight": "runs/nafnet_t_dropout_r1/best.pth"
+    },
+    "restormer_t_dropout_r1": {
+      "config": "runs/restormer_t_dropout_r1/config.yaml",
+      "weight": "runs/restormer_t_dropout_r1/best.pth"
+    },
+    "srresnet_t_dropout_r1": {
+      "config": "runs/srresnet_t_dropout_r1/config.yaml",
+      "weight": "runs/srresnet_t_dropout_r1/best.pth"
+    },
+    "unet_s_dropout_r1": {
+      "config": "runs/unet_s_dropout_r1/config.yaml",
+      "weight": "runs/unet_s_dropout_r1/best.pth"
+    }
+  },
+  "validated_policies": {
+    "q1": {
+      "manifest": "runs/library_q1/library.json",
+      "policy": "runs/policy_q1/policy.npz",
+      "fixed_arm": 54,
+      "fixed_single_arm": 190,
+      "big_steps": 20,
+      "big_model": "d_big"
+    },
+    "q2_avg": {
+      "manifest": "runs/library_q2_avg/library.json",
+      "policy": "runs/policy_q2_avg/policy.npz",
+      "fixed_arm": 216,
+      "fixed_single_arm": null,
+      "big_steps": 20,
+      "big_model": "d_big"
+    },
+    "q2_split": {
+      "manifest": "runs/library_q2_split/library.json",
+      "policy": "runs/policy_q2_split/policy.npz",
+      "fixed_arm": 48,
+      "fixed_single_arm": null,
+      "big_steps": 20,
+      "big_model": "d_big"
+    },
+    "q3_10": {
+      "manifest": "runs/library_q3_10/library.json",
+      "policy": "runs/policy_q3_10/policy.npz",
+      "fixed_arm": 54,
+      "fixed_single_arm": 190,
+      "big_steps": 10,
+      "big_model": "d_big"
+    },
+    "q3_5": {
+      "manifest": "runs/library_q3_5/library.json",
+      "policy": "runs/policy_q3_5/policy.npz",
+      "fixed_arm": 54,
+      "fixed_single_arm": 190,
+      "big_steps": 5,
+      "big_model": "d_big"
+    }
+  },
+  "file_sha256": {
+    "runs/library_q1/library.json": "a0c7946a5f4a845caded5c4bde43ca83249a2f6aa8ce9cf8d66d6df49fecb768",
+    "runs/policy_q1/policy.npz": "4dccfd376e4d6bb5bb3b12486b49e7e3c49cbab0c5dab1f11676140484369b15",
+    "runs/policy_q1/metrics.json": "ef251e09925bf6a4c093430ca9987b047c4a4015cabe0516fdfeb3e14c996640",
+    "runs/library_q2_avg/library.json": "ad11ed0419b37e228e57147c4af9702acbfe67981b003cdc3b6df66c01b3d958",
+    "runs/policy_q2_avg/policy.npz": "2504fd77a6ec58320ec5b456742084c0d2d8b7bcc8c94489a996995e07e6d34f",
+    "runs/policy_q2_avg/metrics.json": "835e8545a32ef304747ea427ba9347d8e52555006b60a4d45017b445a3e01113",
+    "runs/library_q2_split/library.json": "a4e7bc5d6f803f12b09fae31854a2eee05bb8329ddb02633718d251cd2821003",
+    "runs/policy_q2_split/policy.npz": "b6736a64c1860a24c2f3828a41937e8e0b0500a877912d09a0543a50cfd00aaf",
+    "runs/policy_q2_split/metrics.json": "03daeb6852868560ed4fe80f31573269615405c34f72e6c94805d780fd67ea1a",
+    "runs/library_q3_10/library.json": "2154af72bdf45ff5ef711202839595ef689091b6d0956e08df90712121e61be2",
+    "runs/policy_q3_10/policy.npz": "2477423519b17e13cc441e8d8000b974d0b851558fa26a06cb94349a1833293b",
+    "runs/policy_q3_10/metrics.json": "2cd7f7ce7d1664f5bd8bf19c5fe26f5b80fa7b58eccdf26fc999ed55992af54a",
+    "runs/library_q3_5/library.json": "2b18e82051516fb57cacfef8176bc299dd3a471e2bfba6bb613926e8a3922d6a",
+    "runs/policy_q3_5/policy.npz": "452d62b2bf6be3e0741a50993f059905cd424d76f672624e03b4582553903e0a",
+    "runs/policy_q3_5/metrics.json": "3f163044469e3593a71e034b24eef23bd9f9bdcab1a7cca388b766d8819133ee",
+    "runs/d_big/config.yaml": "818494bf13643c6b10a17128b3ef661e152699fc3f97ff5a4c8b774823c014c9",
+    "runs/d_big/best.pth": "79f4b7c11d97fc46fb22ef4e04243581a1a0cd79da1dca51f6ffb8d99fecc93c",
+    "runs/nafnet_t_dropout_r1/config.yaml": "42c98e8258a32c2048d6b50159326d7ceaca3e49aa392eaf431086c6ce2e3287",
+    "runs/nafnet_t_dropout_r1/best.pth": "210f33cc78cea026b9d87b8aee4888a7c1fe4e991c24ee8fc9f5b67bfddfaeb1",
+    "runs/restormer_t_dropout_r1/config.yaml": "efb1e6d1fc607a53d6239723764fe67e7e228dbf01944b64aa4e37e9f2244aa9",
+    "runs/restormer_t_dropout_r1/best.pth": "f077f00212a1cbd3932a165a7cbf69477aadd1dafe15d6f9874d36467569ade0",
+    "runs/srresnet_t_dropout_r1/config.yaml": "0c3cddfd422a03431642b5795085dc16f1ed5a7cbfc0050369b588e7adb6f2c2",
+    "runs/srresnet_t_dropout_r1/best.pth": "5e86b8502a8c41a5953d1f37b2c90346b07eda207f044fe820a45b1dcdb39070",
+    "runs/unet_s_dropout_r1/config.yaml": "0ce442392a0c3f5087933aad71002dc5276c22206e4efd3380175063e9389966",
+    "runs/unet_s_dropout_r1/best.pth": "b48bf189b1a91197b7597739c332fdc33ce7d464ae6a4f129f7f3f4eafa2c22d",
+    "bandit.py": "1894e2930103886c930e3f5e76c0cf94b1f36fa20861b5884ea7973f1d532a48",
+    "diffusion.py": "6f14d61013942da9135f5b0dede7168ebf4e869bf08dfd1ecf7408ccc3813c67",
+    "models/__init__.py": "a8993011eda23eb1eda9448e893d1a76aa652300305f84f9ea5a6433a6b48997",
+    "enumerate_schedules.py": "a0088d6c3b5dc2c9f72dc2f2021ccc9906525313d3192d8f4fb43af69817563e",
+    "evaluate_policies.py": "1fe00bd07a04db0e6893f2f88418534f85acbb124c9a03b898caca59b0589499",
+    "final_test.py": "2de4ed2859987c0194bcf92ae5dcde33120eb93d548c54f23aa0b17d33e8ad0e",
+    "metrics.py": "9f53dc8b139f46d54d5eba11145004fbc391bbd32a00a5323b49dee2e2601c47",
+    "schedules.py": "d6b9f6dd642f494d6f30bad96bcfeea27977f40a0c22d485420f31e7a47752b3",
+    "train_diffusion.py": "5f4c108b3c9d2efcf10caaae907760f7affb5254cd5fcfe80694798f544a1a9c",
+    "data/audit.py": "7f8f4012fd92fd89dabccaab4cb71313651ca5f04f4798b840a9b0075a8008d9",
+    "runs/g5_gate/metrics.json": "050e0fe5a21ace9213e6662f87a3c547dfe4e365c0d6ccd16507b43c1b6734f4",
+    "runs/e3_review/metrics.json": "2eb72b4c3c80640c5260056d6c6164c4194cd8ea4edace044db2d2af975fd48e",
+    "runs/e2_resume/metrics.json": "4e50843cb1772955aaa8f97aa05f84c7cc010a0cb944bcbfcb355d131da5d4a1"
+  },
+  "noise_seeds": [
+    2026,
+    2027,
+    2028,
+    2029
+  ],
+  "max_updates": 20,
+  "created_utc": "2026-12-13T09:10:40.484452+00:00",
+  "rule": "Score 2x super-resolution on the test subjects in one read and one frozen evaluation."
+}
