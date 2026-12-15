@@ -4,6 +4,8 @@
 
 ## 最新验证结果
 
+- [完整 32 人验证组对照](results/raw_pool/valid32.csv)中，一步回归 36.70 dB，大模型 36.79 dB。只比较非路由模型，详见[两条路线的模型与评分差异](results/raw_pool/README.md)。
+
 - [无亮度校正重训与 Shared Mistakes](results/raw_pool/README.md)复测了相同的 768 个图像块。逐块真值选路相对最佳固定路线的理论 MSE 降幅为 29.01%，按受试者用真值选一条路线为 25.28%。
 - [加入受试者级 LQ 特征的 Double DQN](results/subject_dqn/README.md)在训练组比固定路线降低 16.56% 的 MSE，在 12 人验证组未观察到收益。整图平均 PSNR 从局部 DQN 的 36.44 dB 变为 36.31 dB。以上实验均未重新打开正式测试集。
 
