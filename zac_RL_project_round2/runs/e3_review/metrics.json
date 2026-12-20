@@ -1,0 +1,23 @@
+{
+  "trial": 1,
+  "models": [
+    "unet_s_dropout_r1",
+    "nafnet_t_dropout_r1",
+    "restormer_t_dropout_r1",
+    "srresnet_t_dropout_r1"
+  ],
+  "montage": "results/e3_swap_r1.png",
+  "numerical_gate": "pass",
+  "drops_db": {
+    "cycle_ABCD": -0.29505448291698144,
+    "A60_C40": -0.26875708748896443
+  },
+  "review": "pass",
+  "continue_after_negative_gate": true,
+  "reason": "User requested completion of remaining experimental comparisons.",
+  "review_observations": "复核种子 2026 下按换手相对误差选出的六张切片。其中两张切片整体偏暗，各列均如此。其余切片的中央轮廓和外缘在两种换手路线下与全 A、全 B 基本一致，部分细纹对比度略有差别。未见换手新增的明显条纹、重影或轮廓错位。仅限这六张缩略图的目视检查。",
+  "visual_reviewed_examples": 6,
+  "visual_noise_seed": 2026,
+  "reviewed_at": "2026-12-16T23:04:20.064032",
+  "gate_g2": "pass"
+}

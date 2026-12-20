@@ -1,0 +1,28 @@
+{
+  "members": [
+    "unet_s",
+    "nafnet_t",
+    "restormer_t",
+    "srresnet_t"
+  ],
+  "gate": "pass",
+  "valid_psnr": {
+    "unet_s": 34.40347725277146,
+    "nafnet_t": 34.42830627287428,
+    "restormer_t": 34.44637421456477,
+    "srresnet_t": 33.36579177031915
+  },
+  "spread_db": 1.0805824442456213,
+  "converged": {
+    "unet_s": true,
+    "nafnet_t": true,
+    "restormer_t": true,
+    "srresnet_t": true
+  },
+  "forward_cost_u": {
+    "unet_s": 1.884103243507738,
+    "nafnet_t": 1.8319447322575058,
+    "restormer_t": 1.8148953477620826,
+    "srresnet_t": 1.9265180600040102
+  }
+}

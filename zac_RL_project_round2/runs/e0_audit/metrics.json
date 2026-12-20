@@ -1,0 +1,26 @@
+{
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "node": "bme_gpu01",
+  "job": "4488802",
+  "torch": "2.1.2",
+  "python": "3.8.19 (default, Mar 20 2024, 19:58:24) \n[GCC 11.2.0]",
+  "cache": "/public_bme2/bme-wangqian2/zhongach2024/zac_RL_project_round1/.runtime/tensors",
+  "train": {
+    "shape": [
+      9696,
+      240,
+      240,
+      2
+    ],
+    "subjects": 101
+  },
+  "valid": {
+    "shape": [
+      3072,
+      240,
+      240,
+      2
+    ],
+    "subjects": 32
+  }
+}

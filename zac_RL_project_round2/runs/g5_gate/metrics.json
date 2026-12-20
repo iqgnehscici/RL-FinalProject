@@ -1,0 +1,21 @@
+{
+  "all_required_validation_complete": true,
+  "checks": {
+    "q1": {
+      "g3": "pass",
+      "g4": "failed"
+    },
+    "q2_avg": {
+      "g3": "failed",
+      "g4": "failed"
+    },
+    "q2_split": {
+      "g3": "failed",
+      "g4": "failed"
+    },
+    "training": "pass",
+    "handoff": "pass"
+  },
+  "freeze_authorized_after_negative_gates": true,
+  "gate": "failed"
+}

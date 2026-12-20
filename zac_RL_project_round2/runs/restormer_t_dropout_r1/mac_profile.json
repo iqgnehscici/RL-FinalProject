@@ -1,0 +1,8 @@
+{
+  "kernel_macs": 3534232576,
+  "explicit_attention_macs": 293932800,
+  "parameters": 438277,
+  "thop_raw_ops": 3283845376,
+  "macs": 3577778176,
+  "cost_u": 1.8148953477620826
+}

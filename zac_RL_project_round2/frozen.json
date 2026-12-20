@@ -1,0 +1,89 @@
+{
+  "model_files": {
+    "nafnet_t_dropout_r1": {
+      "config": "runs/nafnet_t_dropout_r1/config.yaml",
+      "weight": "runs/nafnet_t_dropout_r1/best.pth"
+    },
+    "restormer_t_dropout_r1": {
+      "config": "runs/restormer_t_dropout_r1/config.yaml",
+      "weight": "runs/restormer_t_dropout_r1/best.pth"
+    },
+    "srresnet_t_dropout_r1": {
+      "config": "runs/srresnet_t_dropout_r1/config.yaml",
+      "weight": "runs/srresnet_t_dropout_r1/best.pth"
+    },
+    "unet_s_dropout_r1": {
+      "config": "runs/unet_s_dropout_r1/config.yaml",
+      "weight": "runs/unet_s_dropout_r1/best.pth"
+    }
+  },
+  "validated_policies": {
+    "q1": {
+      "manifest": "runs/library_q1/library.json",
+      "policy": "runs/policy_q1/policy.npz",
+      "fixed_arm": 61,
+      "fixed_single_arm": 216,
+      "big_steps": 20,
+      "big_model": "d_big"
+    },
+    "q2_avg": {
+      "manifest": "runs/library_q2_avg/library.json",
+      "policy": "runs/policy_q2_avg/policy.npz",
+      "fixed_arm": 216,
+      "fixed_single_arm": null,
+      "big_steps": 20,
+      "big_model": "d_big"
+    },
+    "q2_split": {
+      "manifest": "runs/library_q2_split/library.json",
+      "policy": "runs/policy_q2_split/policy.npz",
+      "fixed_arm": 48,
+      "fixed_single_arm": null,
+      "big_steps": 20,
+      "big_model": "d_big"
+    }
+  },
+  "file_sha256": {
+    "runs/library_q1/library.json": "8b4a380ce744b7306c789f7e139ca6ef23a9893405741e7de091b6e4bae9b3f3",
+    "runs/policy_q1/policy.npz": "fc3c5780aac758091dc6825e5c32692dcec63b2185312e51f184fc4ffd2e695c",
+    "runs/policy_q1/metrics.json": "6d0634ab7b066f5b6206e2c63bc818ddcdd71e43157103f00ed348131e6d856e",
+    "runs/library_q2_avg/library.json": "7722462e66147cb0a57e1c1eed632f75fe8d4949d6c62389ee6bb4bf77727373",
+    "runs/policy_q2_avg/policy.npz": "b4b8fcf751d2fd0fa74b6a3e8440b05192c3af044b8a1442199f9862ee15e15c",
+    "runs/policy_q2_avg/metrics.json": "02087d498fa45fc11f7b00f3eea04d5c6a8647712e42e315f61c2288ee1e24bb",
+    "runs/library_q2_split/library.json": "2512459333d12a242e570a3b0bd9bf7312eb922af4c348e9394066e6e9fdf5bc",
+    "runs/policy_q2_split/policy.npz": "8c078e57021fd6195750ca07104ec4c71f5b2d88481380cb740937dc33eb2994",
+    "runs/policy_q2_split/metrics.json": "e2fbe56af8bc9f213712fca722ceceb424d3a9042e3b47f9489a29858d6dcb0e",
+    "runs/nafnet_t_dropout_r1/config.yaml": "b7917003c856a5b833cbceb2e4628979c1615467bafc97095d1e0c2affd633d2",
+    "runs/nafnet_t_dropout_r1/best.pth": "aa655da9f8e4a09c89fc41ffbe451d196c9383cc9f7a9bdc3e1747231073a20d",
+    "runs/restormer_t_dropout_r1/config.yaml": "681c94f2916f44db0f94290927b4ea64f118169e577e7062c447a185e0fc78a3",
+    "runs/restormer_t_dropout_r1/best.pth": "d3b48f3badc734845bb83ca748cb4c798eae422e279a5aba77c129752dd2046a",
+    "runs/srresnet_t_dropout_r1/config.yaml": "71b43f534db5ee57acd80f89d081dca26dd6ebf0e2398e3d194d1459c1eada49",
+    "runs/srresnet_t_dropout_r1/best.pth": "2e24884a1f79bc2fd550f8019b8ff1c2599fcd971e99df889d727c74c5f4cdb6",
+    "runs/unet_s_dropout_r1/config.yaml": "0277d26cf84448f6b289c9fa93f4af7c0d1a85aa9ceae4065ece463ef9cd5788",
+    "runs/unet_s_dropout_r1/best.pth": "5ca7708eeedc93b12925141285b5fdbb4d6d70f4ada401ff5980664cb25914df",
+    "bandit.py": "1894e2930103886c930e3f5e76c0cf94b1f36fa20861b5884ea7973f1d532a48",
+    "diffusion.py": "6f14d61013942da9135f5b0dede7168ebf4e869bf08dfd1ecf7408ccc3813c67",
+    "models/__init__.py": "a8993011eda23eb1eda9448e893d1a76aa652300305f84f9ea5a6433a6b48997",
+    "enumerate_schedules.py": "a0088d6c3b5dc2c9f72dc2f2021ccc9906525313d3192d8f4fb43af69817563e",
+    "evaluate_policies.py": "4acc4286ee4de176733141fbb26d593a74ae8112b8c37dac7629772532d7f28a",
+    "final_test.py": "252ba293fb473ee12042e6bbce1bb6f66a20930c9db0a5a10ee93df566a1e8af",
+    "metrics.py": "9f53dc8b139f46d54d5eba11145004fbc391bbd32a00a5323b49dee2e2601c47",
+    "schedules.py": "d6b9f6dd642f494d6f30bad96bcfeea27977f40a0c22d485420f31e7a47752b3",
+    "train_diffusion.py": "5f4c108b3c9d2efcf10caaae907760f7affb5254cd5fcfe80694798f544a1a9c",
+    "data/audit.py": "99051ee7d92f3481523328cafffb91779a040ffbdc80525f4d95b2dfc9f6fa8b",
+    "planning/reference.json": "e1482d6b9624383b42358e918099d45ad7785e78d390befddccf729adf0c6cdf",
+    "planning/dataset.json": "2cddebfcf6b2b64d768fe82bff1238a21de8f805a4083f8c4a89fa8307e2cd8f",
+    "runs/g5_gate/metrics.json": "24a64656bdc25fc8cba139518e95c34ab88de0adbea9f55e772308344e28f639",
+    "runs/e3_review/metrics.json": "a08d3e9ef161dde08523d0e8b5bae5ffb51940953b2dc9a8732670cb1f90d439",
+    "runs/e2_resume/metrics.json": "3652b6b973e9c0a8c4dd74812081b6a62c9b647bfe45b817f61f65a01d87be57"
+  },
+  "noise_seeds": [
+    2026,
+    2027,
+    2028,
+    2029
+  ],
+  "max_updates": 20,
+  "created_utc": "2026-12-19T02:55:05.488123+00:00",
+  "rule": "Score 2x super-resolution on the test subjects in one read and one frozen evaluation."
+}

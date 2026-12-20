@@ -1,0 +1,9 @@
+{
+  "median_ms": 3.5983200073242188,
+  "p95_ms": 3.7049344778060913,
+  "allocated_peak_mib": 26.94775390625,
+  "local_forwards_per_second": 275.2041728072586,
+  "batch": 1,
+  "warmup": 50,
+  "timed": 200
+}
